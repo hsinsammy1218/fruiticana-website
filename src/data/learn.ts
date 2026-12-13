@@ -82,7 +82,7 @@ export const learnModules = [
     id: "labels",
     title: "How to read a Nutrition Facts panel",
     summary:
-      "Label literacy using Fruiticana's 2026-format nutrition panels — historical 2008 lab data with current FDA conventions.",
+      "Label literacy using Fruiticana's Nutrition Information in 2026 FDA format.",
   },
   {
     id: "case-study",
@@ -274,7 +274,7 @@ export const labelTerms: LabelTerm[] = [
   {
     term: "Total sugars and added sugars",
     meaning:
-      "Current FDA labels separate total sugars from added sugars (with its own % Daily Value). Fruiticana shows historical total sugars from 2008 testing; added sugars are marked pending verification until current analysis exists.",
+      "Current FDA labels separate total sugars from added sugars (with its own % Daily Value). Fruiticana shows transcribed total sugars from historical laboratory data; added sugars are marked pending verification until current analysis exists.",
   },
   {
     term: "Vitamins and minerals",
@@ -284,13 +284,13 @@ export const labelTerms: LabelTerm[] = [
   {
     term: "Source and date",
     meaning:
-      "Scientists always ask when data was collected and by whom. Fruiticana's nutrient numbers are from report #20080318F (March 18, 2008) and are displayed using 2026 FDA labeling conventions — not as proof of today's formulation.",
+      "Scientists always ask when data was collected and by whom. Fruiticana lists nutrient source, verification status, and analysis dates in each panel's metadata — and uses the site-wide disclosure that formulation verification is pending.",
   },
 ];
 
 export const labelLiteracyNotes = [
   "A Nutrition Facts panel is a primary source with a method and a date. Treat it like a lab report, not a slogan.",
-  "Banana's calorie line was illegible on the 2008 scan, so this site leaves it blank. That is scientific honesty: do not invent a number to make a chart look complete.",
+  "Banana's calorie line was illegible in the source document, so this site leaves it blank. That is scientific honesty: do not invent a number to make a chart look complete.",
   "Comparing two flavors is fair only when the serving size matches. These panels use a 1/2 cup (4 oz / 90 g) serving.",
   "Reading a label is not the same as judging a whole diet. One food is one data point.",
 ] as const;

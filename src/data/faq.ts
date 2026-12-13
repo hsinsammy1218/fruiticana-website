@@ -74,7 +74,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "Is Fruiticana a healthy choice for students?",
     answer:
-      "Fruiticana is meant to make a fruit-based choice feel enjoyable — not to replace fruit, meals, or nutrition education, and not as a medical product. Historical 2008 laboratory data for all 12 original flavors recorded 0 g fat and 0 mg cholesterol per 4 oz serving when transcribed; the site presents those values using 2026 FDA labeling conventions. Calories and total sugars varied by flavor; added sugars, vitamin D, and potassium still need current verification.",
+      "Fruiticana is meant to make a fruit-based choice feel enjoyable — not to replace fruit, meals, or nutrition education, and not as a medical product. Nutrition Information is presented in 2026 FDA format from historical laboratory data; transcribed values logged 0 g fat and 0 mg cholesterol per 4 oz serving across the original lineup. Calories and total sugars varied by flavor; added sugars, vitamin D, and potassium remain pending verification.",
     href: { label: "View nutrition panels", url: "/product#nutrition" },
   },
   {

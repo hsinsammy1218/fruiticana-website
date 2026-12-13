@@ -218,7 +218,7 @@ export default function AboutPage() {
         <SectionHeading
           eyebrow="The product"
           title="A frozen fruit experience"
-          description="Fruiticana takes fruit students already know and turns it into a cold, smooth treat. Open the product page for flavors, the historical ingredient list, and 2008 nutrition panels."
+          description="Fruiticana takes fruit students already know and turns it into a cold, smooth treat. Open the product page for flavors, the historical ingredient list, and 2026-format nutrition information."
         />
         <div className="mt-6">
           <Link

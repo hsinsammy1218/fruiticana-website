@@ -60,16 +60,16 @@ describe("snapshot facts", () => {
   it("keeps the fruit-at-the-center points defensible and scannable", () => {
     expect(healthierBenefits.map((benefit) => benefit.title)).toEqual([
       "Fruit, not dairy",
-      "0 g fat on 2008 panels",
+      "0 g fat on transcribed data",
       "Healthy Snack pilot",
       "Recipe to confirm",
     ]);
     // Each point is structural (fruit vs. dairy), historical (the Healthy Snack
-    // pilot), or a 2008 laboratory figure — never a bald present-tense claim.
+    // pilot), or tied to transcribed laboratory data — never a bald present-tense claim.
     const copy = healthierBenefits
       .map((benefit) => `${benefit.title} ${benefit.description}`)
       .join(" ");
-    expect(copy).toMatch(/2008/);
+    expect(copy).toMatch(/historical laboratory transcript/i);
     expect(copy).toMatch(/Healthy Snack pilot/i);
     expect(healthierBenefits.every((benefit) => benefit.figure.length > 0)).toBe(true);
     expect(

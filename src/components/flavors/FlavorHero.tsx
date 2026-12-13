@@ -54,8 +54,8 @@ export function FlavorHero({ flavor }: { flavor: Flavor }) {
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
               {flavor.name} is part of the original documented lineup. The fruit
               photo stands in until a rights-cleared product photo is available.
-              The nutrition panel uses historical 2008 laboratory data presented
-              in the 2026 FDA format — not a current product label.
+              Nutrition Information is shown in 2026 FDA format with the required
+              source disclosure — not a current commercial product label.
             </p>
           </div>
 
@@ -64,7 +64,7 @@ export function FlavorHero({ flavor }: { flavor: Flavor }) {
               Nutrition Facts
             </h2>
             <p className="mt-1.5 text-sm text-muted">
-              Nutrition Information — 2026 FDA Format for {flavor.name} (historical lab data).
+              Nutrition Information — 2026 FDA Format for {flavor.name}.
             </p>
             <div className="mt-3">
               <NutritionPanel flavor={flavor} />

@@ -67,7 +67,6 @@ export const documentSlugs = [
   "fda-facility-registration",
   "aha-food-certification-letter",
   "ct-team-nutrition-letter",
-  "nutritional-analysis",
   "product-information",
   "flavor-list",
   "institutional-serving",

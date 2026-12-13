@@ -25,7 +25,7 @@ import { StatGrid } from "@/components/ui/StatGrid";
 export const metadata: Metadata = {
   title: "The product",
   description:
-    "What Fruiticana is, the original fruit flavors, historical ingredients, and 2026-format Nutrition Information panels (historical 2008 lab data) for school review.",
+    "What Fruiticana is, the original fruit flavors, historical ingredients, and Nutrition Information in 2026 FDA format for school review.",
   alternates: { canonical: "/product" },
 };
 
@@ -78,7 +78,7 @@ export default async function ProductPage({
           title="What's actually in Fruiticana?"
           description={ingredientsSectionIntro}
         />
-        <HistoricalNotice className="mt-8 max-w-3xl" label="2007 recipe / historical lab panels">
+        <HistoricalNotice className="mt-8 max-w-3xl" label="2007 recipe / 2026 nutrition format">
           {currentVerificationNotice}
         </HistoricalNotice>
         <div className="mt-8">
@@ -131,7 +131,7 @@ export default async function ProductPage({
           <NutritionSelector selectedSlug={selectedSlug} />
         </div>
         <p className="info-copy mt-8 max-w-3xl">
-          Teachers can also use these dated panels for Nutrition Facts literacy
+          Teachers can also use these panels for Nutrition Facts literacy
           on the classroom resource.
         </p>
         <div className="mt-4">

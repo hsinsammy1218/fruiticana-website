@@ -31,6 +31,7 @@ test.describe("links and seo", () => {
     }
     expect(xml).not.toMatch(/<loc>[^<]*\/nutrition<\/loc>/);
     expect(xml).not.toMatch(/<loc>[^<]*\/story<\/loc>/);
+    expect(xml).not.toMatch(/<loc>[^<]*\/nutritional-analysis<\/loc>/);
     for (const slug of flavorSlugs) {
       expect(xml).toContain(`/flavors/${slug}`);
     }

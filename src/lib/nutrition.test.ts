@@ -30,7 +30,7 @@ describe("fmtDv", () => {
 });
 
 describe("getNutritionSnapshot", () => {
-  it("summarizes the 2008 lab panels without guessing Banana calories", () => {
+  it("summarizes historical lab panels without guessing Banana calories", () => {
     const snapshot = getNutritionSnapshot();
     expect(snapshot.flavorCount).toBe(12);
     expect(snapshot.calorieMin).toBe(100);
