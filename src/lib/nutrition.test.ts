@@ -54,5 +54,6 @@ describe("getNutritionSnapshot", () => {
       "10–25mg",
     ]);
     expect(glance[2]?.note).toMatch(/Banana/);
+    expect(glance[3]?.note).toMatch(/% DV \(2026 FDA reference\)/);
   });
 });

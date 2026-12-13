@@ -10,7 +10,10 @@ test.describe("nutrition", () => {
         name: /what is fruiticana/i,
       }),
     ).toBeVisible();
-    await expect(page.getByText(/nutrition analysis \(2008\)/i)).toBeVisible();
+    await expect(page.getByText(/historical lab data \(2008\)/i)).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Nutrition Information — 2026 FDA Format/i }),
+    ).toBeVisible();
     await expect(
       page.getByRole("heading", { name: /historical serving information/i }),
     ).toBeVisible();

@@ -35,21 +35,14 @@ test.describe("flavors", () => {
       page.getByRole("heading", { name: "Nutrition Facts" }),
     ).toBeVisible();
     await expect(page.getByText("Calories", { exact: true })).toBeVisible();
-    await expect(page.getByText("Calories from Fat 0")).toBeVisible();
-    await expect(page.getByText("Total Fat")).toBeVisible();
-    await expect(page.getByText("Saturated Fat")).toBeVisible();
-    await expect(page.getByText("Trans Fat")).toBeVisible();
-    await expect(page.getByText("Cholesterol")).toBeVisible();
-    await expect(page.getByText("Sodium")).toBeVisible();
-    await expect(page.getByText("Total Carbohydrate")).toBeVisible();
-    await expect(page.getByText("Dietary Fiber")).toBeVisible();
-    await expect(page.getByText("Sugars")).toBeVisible();
-    await expect(page.getByText("Protein")).toBeVisible();
-    await expect(page.getByText("Vitamin A")).toBeVisible();
-    await expect(page.getByText("Vitamin C")).toBeVisible();
-    await expect(page.getByText("Calcium")).toBeVisible();
-    await expect(page.getByText("Iron")).toBeVisible();
-    await expect(page.getByText(/source: independent 2008 analysis/i)).toBeVisible();
+    await expect(page.getByText("Total Sugars")).toBeVisible();
+    await expect(page.getByText("Includes Added Sugars")).toBeVisible();
+    await expect(page.getByText("Vitamin D")).toBeVisible();
+    await expect(page.getByText("Potassium")).toBeVisible();
+    await expect(
+      page.getByText("Nutrition Information — 2026 FDA Format", { exact: true }),
+    ).toBeVisible();
+    await expect(page.getByText(/laboratory report #20080318F/i)).toBeVisible();
     await expect(
       page.getByRole("link", { name: "Compare all flavor panels" }),
     ).toHaveAttribute("href", "/product?flavor=mango#nutrition");

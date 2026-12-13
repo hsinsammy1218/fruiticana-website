@@ -72,7 +72,7 @@ test.describe("production readiness", () => {
       exact: true,
     }).click();
     await expect(page).toHaveURL(/\/product$/);
-    await expect(page.getByText(/nutrition analysis \(2008\)/i)).toBeVisible();
+    await expect(page.getByText(/historical lab data \(2008\)/i)).toBeVisible();
 
     await page.getByRole("navigation", { name: "Primary" }).getByRole("link", {
       name: "For Schools",

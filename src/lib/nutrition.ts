@@ -1,10 +1,13 @@
 import type { Amount, Flavor } from "@/data/flavors";
 import { flavors } from "@/data/flavors";
 import type { FactStat } from "@/data/facts";
+import { percentDailyValue, roundCalories, roundSodiumMg } from "@/lib/fda-reference";
+import { FDA_DAILY_VALUES_AGES_4_PLUS } from "@/lib/fda-reference";
 
 /** Format a possibly-missing Nutrition Facts value. Missing -> em dash. */
 export function fmtAmount(amount: Amount, unit = ""): string {
   if (amount === null) return "\u2014";
+  if (amount === "pending verification") return "pending verification";
   return `${amount}${unit}`;
 }
 
@@ -29,9 +32,10 @@ export type NutritionSnapshot = {
   lab: string;
   reportNumber: string;
   reportDate: string;
+  labelingStandard: string;
 };
 
-/** Aggregate 2008 lab values so UI numbers stay in sync with flavor data. */
+/** Aggregate historical lab values; %DVs on panels are recalculated to 2026 FDA DVs. */
 export function getNutritionSnapshot(list: Flavor[] = flavors): NutritionSnapshot {
   const calorieValues = list
     .map((flavor) => flavor.nutrition.calories)
@@ -59,6 +63,7 @@ export function getNutritionSnapshot(list: Flavor[] = flavors): NutritionSnapsho
     lab: first?.lab ?? "",
     reportNumber: first?.reportNumber ?? "",
     reportDate: first?.reportDate ?? "",
+    labelingStandard: first?.metadata.nutritionLabelingStandard ?? "2026-fda-format",
   };
 }
 
@@ -68,13 +73,22 @@ export function getNutritionGlanceStats(list: Flavor[] = flavors): FactStat[] {
   const missing =
     snapshot.flavorsMissingCalories.length > 0
       ? `${snapshot.flavorsMissingCalories.join(", ")} left blank`
-      : "Nutrition range";
+      : "Historical lab range";
+
+  const sodiumDvMin = percentDailyValue(
+    roundSodiumMg(snapshot.sodiumMin),
+    FDA_DAILY_VALUES_AGES_4_PLUS.sodiumMg,
+  );
+  const sodiumDvMax = percentDailyValue(
+    roundSodiumMg(snapshot.sodiumMax),
+    FDA_DAILY_VALUES_AGES_4_PLUS.sodiumMg,
+  );
 
   return [
     {
       value: snapshot.allZeroFat ? "0g" : "See panels",
       label: "Total fat",
-      note: `All ${snapshot.flavorCount} flavors, 2008 analysis`,
+      note: `All ${snapshot.flavorCount} flavors, 2008 analysis (2026 FDA %DV)`,
     },
     {
       value: snapshot.allZeroCholesterol ? "0mg" : "See panels",
@@ -89,7 +103,17 @@ export function getNutritionGlanceStats(list: Flavor[] = flavors): FactStat[] {
     {
       value: `${snapshot.sodiumMin}–${snapshot.sodiumMax}mg`,
       label: "Sodium",
-      note: `Range across ${snapshot.flavorCount} flavors`,
+      note:
+        sodiumDvMin !== null && sodiumDvMax !== null
+          ? `${sodiumDvMin}–${sodiumDvMax}% DV (2026 FDA reference)`
+          : `Range across ${snapshot.flavorCount} flavors`,
     },
   ];
+}
+
+/** Recalculate rounded calories for a flavor (2026 declaration rules). */
+export function declaredCalories(calories: Amount): number | null {
+  if (calories === null || calories === "pending verification") return null;
+  if (typeof calories !== "number") return null;
+  return roundCalories(calories);
 }
