@@ -15,7 +15,7 @@ describe("documents data", () => {
   });
 
   it("gives every document an on-site image", () => {
-    expect(documents.length).toBeGreaterThanOrEqual(8);
+    expect(documents.length).toBeGreaterThanOrEqual(7);
     expect(documents.every((document) => Boolean(document.image))).toBe(true);
     expect(documents.every((document) => document.image?.endsWith(".webp"))).toBe(true);
     expect(documents.every((document) => document.imageAlt.length > 20)).toBe(true);

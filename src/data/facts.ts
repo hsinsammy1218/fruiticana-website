@@ -24,12 +24,12 @@ export const homeGlanceStats: FactStat[] = [
   {
     value: "4 oz",
     label: "Historical laboratory serving",
-    note: "Documented 2008 Nutrition Facts serving",
+    note: "Matches nutrition panel serving size",
   },
   {
     value: "0g",
-    label: "Total fat on 2008 panels",
-    note: "All 12 flavors, documented 2008 analysis",
+    label: "Total fat on transcribed panels",
+    note: "All 12 flavors, historical laboratory data",
   },
   {
     value: "~30,000",
@@ -178,9 +178,9 @@ export const healthierBenefits: {
   {
     icon: "leaf",
     figure: "0g",
-    title: "0 g fat on 2008 panels",
+    title: "0 g fat on transcribed data",
     description:
-      "Every flavor's 2008 panel logged 0 g fat and 0 mg cholesterol.",
+      "Historical laboratory transcript logged 0 g fat and 0 mg cholesterol per flavor.",
   },
   {
     icon: "heart",

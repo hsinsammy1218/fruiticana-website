@@ -42,7 +42,8 @@ test.describe("flavors", () => {
     await expect(
       page.getByText("Nutrition Information — 2026 FDA Format", { exact: true }),
     ).toBeVisible();
-    await expect(page.getByText(/laboratory report #20080318F/i)).toBeVisible();
+    await expect(page.getByText("Report number")).toBeVisible();
+    await expect(page.getByText("20080318F")).toBeVisible();
     await expect(
       page.getByRole("link", { name: "Compare all flavor panels" }),
     ).toHaveAttribute("href", "/product?flavor=mango#nutrition");

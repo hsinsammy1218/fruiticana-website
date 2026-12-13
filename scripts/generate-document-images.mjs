@@ -44,17 +44,6 @@ const docs = [
     ],
   },
   {
-    file: "doc-laboratory-nutritional-analysis.webp",
-    title: "Laboratory Nutritional Analysis",
-    period: "2008",
-    body: [
-      "Independent Nutrition Facts panels for all 12 flavors from Northeast Laboratories, Inc.",
-      "Report number: 20080318F.",
-      "Full transcribed panels are available on the Flavors & Nutrition page.",
-      "Confirm figures against your current Fruiticana formulation before menu planning.",
-    ],
-  },
-  {
     file: "doc-product-information.webp",
     title: "Product Information Sheet",
     period: "School briefing",
@@ -73,7 +62,7 @@ const docs = [
       "Apricot · Mango · Pineapple · Banana · Raisin · Strawberry",
       "Lemonade · Blueberry · Grapefruit · Apple · Orange · Cantaloupe",
       "These are the documented original flavors available for school review on this site.",
-      "Each flavor has a shareable product sheet and a laboratory Nutrition Facts panel.",
+      "Each flavor has a shareable product sheet and Nutrition Information in 2026 FDA format.",
     ],
   },
   {

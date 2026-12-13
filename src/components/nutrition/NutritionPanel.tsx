@@ -1,7 +1,6 @@
 import { cn } from "@/lib/cn";
 import { PENDING_VERIFICATION } from "@/lib/fda-reference";
 import { buildNutritionPanelModel } from "@/lib/nutrition-panel-model";
-import { HistoricalNotice } from "@/components/ui/HistoricalNotice";
 import type { Flavor } from "@/data/flavors";
 
 function Row({
@@ -43,29 +42,31 @@ function Row({
   );
 }
 
+function formatVerificationStatus(status: string): string {
+  return status.replace(/-/g, " ");
+}
+
 export function NutritionPanel({ flavor }: { flavor: Flavor }) {
   const model = buildNutritionPanelModel(flavor.nutrition);
+  const meta = model.metadata;
 
   return (
     <article
       className="rounded-xl2 border border-line bg-card p-4 shadow-soft sm:p-6"
       aria-labelledby={`nutrition-heading-${flavor.slug}`}
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2">
-          <span
-            className="h-3.5 w-3.5 shrink-0 rounded-full"
-            style={{ backgroundColor: flavor.accent }}
-            aria-hidden="true"
-          />
-          <h3
-            id={`nutrition-heading-${flavor.slug}`}
-            className="text-lg font-bold text-green-deep sm:text-xl"
-          >
-            {flavor.name}
-          </h3>
-        </div>
-        <HistoricalNotice variant="inline" label="Historical lab data (2008)" />
+      <div className="flex min-w-0 items-center gap-2">
+        <span
+          className="h-3.5 w-3.5 shrink-0 rounded-full"
+          style={{ backgroundColor: flavor.accent }}
+          aria-hidden="true"
+        />
+        <h3
+          id={`nutrition-heading-${flavor.slug}`}
+          className="text-lg font-bold text-green-deep sm:text-xl"
+        >
+          {flavor.name}
+        </h3>
       </div>
 
       <p className="mt-3 text-sm font-semibold text-green-deep">{model.heading}</p>
@@ -133,11 +134,37 @@ export function NutritionPanel({ flavor }: { flavor: Flavor }) {
           {model.footnote}
           {model.bananaCalorieNote ? ` ${model.bananaCalorieNote}` : ""}
         </p>
-        <p className="mt-2 text-[0.6875rem] text-muted sm:text-xs">
-          Laboratory report #{model.metadata.reportNumber} ({model.metadata.laboratoryAnalysisDate}
-          ). Labeling calculated {model.metadata.calculationDate} using{" "}
-          {model.metadata.nutritionLabelingStandard} presentation.
-        </p>
+
+        <dl className="mt-3 grid gap-1 border-t border-dashed border-line pt-2 text-[0.6875rem] text-muted sm:text-xs">
+          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-x-2">
+            <dt>Nutrient source</dt>
+            <dd className="text-ink">{meta.nutrientSource.replace(/-/g, " ")}</dd>
+          </div>
+          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-x-2">
+            <dt>Verification status</dt>
+            <dd className="text-ink">{formatVerificationStatus(meta.verificationStatus)}</dd>
+          </div>
+          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-x-2">
+            <dt>Laboratory analysis date</dt>
+            <dd className="text-ink">{meta.laboratoryAnalysisDate}</dd>
+          </div>
+          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-x-2">
+            <dt>Labeling standard</dt>
+            <dd className="text-ink">{meta.nutritionLabelingStandard}</dd>
+          </div>
+          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-x-2">
+            <dt>Calculation date</dt>
+            <dd className="text-ink">{meta.calculationDate}</dd>
+          </div>
+          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-x-2">
+            <dt>Formulation version</dt>
+            <dd className="text-ink">{meta.formulationVersion.replace(/-/g, " ")}</dd>
+          </div>
+          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-x-2">
+            <dt>Report number</dt>
+            <dd className="text-ink">{meta.reportNumber}</dd>
+          </div>
+        </dl>
       </div>
     </article>
   );

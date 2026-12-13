@@ -6,8 +6,8 @@ import { NUTRITION_DISCLOSURE_2026 } from "@/lib/nutrition-panel-model";
 describe("NutritionSelector", () => {
   it("shows the default flavor panel with 2026 disclosure", () => {
     render(<NutritionSelector />);
-    expect(screen.getByText(/historical lab data \(2008\)/i)).toBeInTheDocument();
     expect(screen.getByText(NUTRITION_DISCLOSURE_2026)).toBeInTheDocument();
+    expect(screen.queryByText(/nutrition analysis/i)).not.toBeInTheDocument();
   });
 
   it("selects a flavor by slug", () => {

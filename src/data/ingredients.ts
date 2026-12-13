@@ -56,7 +56,7 @@ export const wheatProteinFlag =
   "Wheat protein is on the recipe list. Confirm gluten status with your current Fruiticana formulation before serving students.";
 
 export const currentVerificationNotice =
-  "Nutrition on this site is presented in the 2026 FDA format using values transcribed from a 2008 laboratory analysis. The ingredient list is from 2007 product pages. Current formulation verification is pending for calories (where missing), added sugars, vitamin D, potassium, calcium and iron amounts, dairy and lactose status, and allergens. Wheat protein appears on the 2007 list. Added sugars were not reported separately on the 2008 panels.";
+  "Presented using current FDA nutrition labeling standards. Based on historical laboratory data; current formulation verification is pending. The ingredient list is from 2007 product pages. Confirm calories (where missing), added sugars, vitamin D, potassium, calcium and iron amounts, dairy and lactose status, and allergens against a current formulation. Wheat protein appears on the 2007 list.";
 
 export const ingredientsSectionIntro =
   "A fruit-first 2007 ingredient list for school review. Confirm the mix and allergens against a current Fruiticana formulation before any service.";

@@ -79,23 +79,6 @@ export const documents: HistoricalDocument[] = [
     canDownload: true,
   },
   {
-    slug: "nutritional-analysis",
-    title: "Nutritional analysis",
-    period: "2008",
-    summary:
-      "Independent laboratory analysis for all 12 flavors (report #20080318F), presented on-site in 2026 FDA nutrition format.",
-    clarification:
-      "Live panels use historical 2008 lab values with current FDA labeling conventions — not a current product label.",
-    category: "nutrition",
-    image: "/images/documents/doc-laboratory-nutritional-analysis.webp",
-    imageAlt:
-      "Fruiticana document page summarizing the 2008 nutritional analysis.",
-    file: null,
-    canDownload: false,
-    href: "/product#nutrition",
-    hrefLabel: "View nutrition panels",
-  },
-  {
     slug: "product-information",
     title: "Product information sheet",
     period: "Flavor lineup",
@@ -179,7 +162,7 @@ export const resourceCategoryMeta: {
     id: "nutrition",
     title: "Nutrition",
     description:
-      "2026-format nutrition panels (historical 2008 lab data) and the school kitchen ingredient recipe.",
+      "Nutrition Information in 2026 FDA format and the school kitchen ingredient recipe.",
   },
   {
     id: "school-program",

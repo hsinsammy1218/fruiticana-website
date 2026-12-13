@@ -67,8 +67,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/resources/nutritional-analysis",
+        destination: "/product#flavors",
+        permanent: true,
+      },
+      {
         source: "/resources/laboratory-nutritional-analysis",
-        destination: "/resources/nutritional-analysis",
+        destination: "/product#flavors",
         permanent: true,
       },
     ];

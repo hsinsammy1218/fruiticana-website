@@ -72,7 +72,9 @@ test.describe("production readiness", () => {
       exact: true,
     }).click();
     await expect(page).toHaveURL(/\/product$/);
-    await expect(page.getByText(/historical lab data \(2008\)/i)).toBeVisible();
+    await expect(
+      page.getByText(/Nutrition Information — 2026 FDA Format/i).first(),
+    ).toBeVisible();
 
     await page.getByRole("navigation", { name: "Primary" }).getByRole("link", {
       name: "For Schools",
@@ -129,7 +131,6 @@ test.describe("production readiness", () => {
       "/learn",
       "/resources",
       "/flavors/strawberry",
-      "/resources/nutritional-analysis",
     ];
 
     for (const path of routes) {
@@ -139,6 +140,9 @@ test.describe("production readiness", () => {
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       expect(new URL(page.url()).pathname).toBe(path);
     }
+
+    await page.goto("/resources/nutritional-analysis");
+    await expect(page).toHaveURL(/\/product#flavors$/);
   });
 
   test("browser back and forward restore previous pages", async ({ page }) => {
@@ -185,7 +189,7 @@ test.describe("production readiness", () => {
     await expect(page).toHaveURL(/\/about$/);
 
     await page.goto("/resources/laboratory-nutritional-analysis");
-    await expect(page).toHaveURL(/\/resources\/nutritional-analysis$/);
+    await expect(page).toHaveURL(/\/product#flavors$/);
   });
 });
 

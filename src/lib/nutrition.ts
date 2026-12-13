@@ -88,12 +88,12 @@ export function getNutritionGlanceStats(list: Flavor[] = flavors): FactStat[] {
     {
       value: snapshot.allZeroFat ? "0g" : "See panels",
       label: "Total fat",
-      note: `All ${snapshot.flavorCount} flavors, 2008 analysis (2026 FDA %DV)`,
+      note: `All ${snapshot.flavorCount} flavors, historical lab data (2026 FDA %DV)`,
     },
     {
       value: snapshot.allZeroCholesterol ? "0mg" : "See panels",
       label: "Cholesterol",
-      note: `All ${snapshot.flavorCount} flavors, 2008 analysis`,
+      note: `All ${snapshot.flavorCount} flavors, historical laboratory transcript`,
     },
     {
       value: `${snapshot.calorieMin}–${snapshot.calorieMax}`,

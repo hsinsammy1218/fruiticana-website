@@ -3,8 +3,6 @@ import { cn } from "@/lib/cn";
 import type { Flavor } from "@/data/flavors";
 import { FlavorImage } from "@/components/flavors/FlavorImage";
 import { ArrowRightIcon } from "@/components/ui/icons";
-import { HistoricalBadge } from "@/components/ui/HistoricalBadge";
-
 type FlavorCardProps = {
   flavor: Flavor;
   priority?: boolean;
@@ -32,11 +30,6 @@ export function FlavorCard({ flavor, priority, className }: FlavorCardProps) {
         >
           {flavor.category}
         </span>
-        <HistoricalBadge
-          label="Nutrition analysis"
-          tone="surface"
-          className="absolute bottom-3 left-3"
-        />
       </div>
 
       <div className="flex flex-1 flex-col p-5">

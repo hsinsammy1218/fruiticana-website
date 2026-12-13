@@ -29,7 +29,7 @@ export async function generateMetadata({
   if (!flavor) return {};
   return {
     title: `${flavor.name} product information`,
-    description: `${flavor.name} Fruiticana — ${flavor.description} Product sheet and Nutrition Information in 2026 FDA format (historical 2008 laboratory data).`,
+    description: `${flavor.name} Fruiticana — ${flavor.description} Product sheet and Nutrition Information in 2026 FDA format.`,
     alternates: { canonical: `/flavors/${flavor.slug}` },
   };
 }
