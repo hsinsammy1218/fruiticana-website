@@ -1,3 +1,5 @@
+import { PENDING_VERIFICATION, type NutritionLabelMetadata } from "@/lib/fda-reference";
+
 /**
  * Flavor catalog.
  *
@@ -38,36 +40,39 @@ export type FlavorStatus = "original";
 export type NutritionStatus = "historical-analysis";
 
 /** A single Nutrition Facts panel value that may be missing in the source. */
-export type Amount = number | "<1" | null;
+export type Amount = number | "<1" | null | typeof PENDING_VERIFICATION;
 
 export type NutritionFacts = {
   source: "historical-lab";
-  lab: string;
-  reportNumber: string;
-  reportDate: string; // ISO date
+  metadata: NutritionLabelMetadata;
   servingSize: string;
   servingGrams: number;
   calories: Amount;
-  caloriesFromFat: Amount;
   totalFatG: number;
-  totalFatDv: number;
   saturatedFatG: number;
-  saturatedFatDv: number;
   transFatG: number;
   cholesterolMg: number;
-  cholesterolDv: number;
   sodiumMg: number;
-  sodiumDv: number;
   totalCarbG: number;
-  totalCarbDv: number;
   dietaryFiberG: Amount;
-  dietaryFiberDv: number;
-  sugarsG: number;
+  totalSugarsG: number;
+  addedSugarsG: Amount;
   proteinG: Amount;
-  vitaminADv: number;
-  vitaminCDv: number;
-  calciumDv: number;
-  ironDv: number;
+  vitaminDMcg: Amount;
+  calciumMg: Amount;
+  ironMg: Amount;
+  potassiumMg: Amount;
+  vitaminAMcg: Amount;
+  vitaminCMg: Amount;
+  /** @deprecated Transcribed 2008 panel %DV — audit only; not shown on 2026 panels */
+  legacyVitaminADvPercent?: number;
+  /** @deprecated Transcribed 2008 panel %DV — audit only */
+  legacyVitaminCDvPercent?: number;
+  /** @deprecated Transcribed 2008 panel %DV — audit only */
+  legacyIronDvPercent?: number;
+  lab: string;
+  reportNumber: string;
+  reportDate: string;
 };
 
 export type Flavor = {
@@ -87,14 +92,37 @@ export type Flavor = {
   nutrition: NutritionFacts;
 };
 
-const LAB = {
-  source: "historical-lab",
-  lab: "Northeast Laboratories, Inc.",
-  reportNumber: "20080318F",
-  reportDate: "2008-03-18",
+const LABEL_META: NutritionLabelMetadata = {
+  laboratoryAnalysisDate: "2008-03-18",
+  nutritionLabelingStandard: "2026-fda-format",
+  calculationDate: "2026-12-13",
+  nutrientSource: "historical-laboratory-transcript",
+  verificationStatus: "pending-formulation-verification",
   servingSize: "1/2 cup (4 oz)",
   servingGrams: 90,
-} as const;
+  formulationVersion: "2007-recipe-lineup-historical",
+  lab: "Northeast Laboratories, Inc.",
+  reportNumber: "20080318F",
+  productCategoryNote:
+    "Laboratory serving 1/2 cup (90 g). Reference amount customarily consumed (RACC) for frozen dessert category not confirmed against 21 CFR 101.12 in this pass.",
+};
+
+const LAB = {
+  source: "historical-lab" as const,
+  metadata: LABEL_META,
+  servingSize: LABEL_META.servingSize,
+  servingGrams: LABEL_META.servingGrams,
+  addedSugarsG: PENDING_VERIFICATION,
+  vitaminDMcg: PENDING_VERIFICATION,
+  calciumMg: PENDING_VERIFICATION,
+  ironMg: PENDING_VERIFICATION,
+  potassiumMg: PENDING_VERIFICATION,
+  vitaminAMcg: PENDING_VERIFICATION,
+  vitaminCMg: PENDING_VERIFICATION,
+  lab: LABEL_META.lab,
+  reportNumber: LABEL_META.reportNumber,
+  reportDate: LABEL_META.laboratoryAnalysisDate,
+};
 
 const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
   {
@@ -113,26 +141,18 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     nutrition: {
       ...LAB,
       calories: 100,
-      caloriesFromFat: 0,
-      totalFatG: 0,
-      totalFatDv: 0,
-      saturatedFatG: 0,
-      saturatedFatDv: 0,
-      transFatG: 0,
+            totalFatG: 0,
+            saturatedFatG: 0,
+            transFatG: 0,
       cholesterolMg: 0,
-      cholesterolDv: 0,
-      sodiumMg: 10,
-      sodiumDv: 0,
-      totalCarbG: 25,
-      totalCarbDv: 8,
-      dietaryFiberG: "<1",
-      dietaryFiberDv: 0,
-      sugarsG: 14,
+            sodiumMg: 10,
+            totalCarbG: 25,
+            dietaryFiberG: "<1",
+            totalSugarsG: 14,
       proteinG: 0,
-      vitaminADv: 25,
-      vitaminCDv: 15,
-      calciumDv: 0,
-      ironDv: 0,
+      legacyVitaminADvPercent: 25,
+      legacyVitaminCDvPercent: 15,
+            
     },
   },
   {
@@ -151,26 +171,18 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     nutrition: {
       ...LAB,
       calories: 150,
-      caloriesFromFat: 0,
-      totalFatG: 0,
-      totalFatDv: 0,
-      saturatedFatG: 0,
-      saturatedFatDv: 0,
-      transFatG: 0,
+            totalFatG: 0,
+            saturatedFatG: 0,
+            transFatG: 0,
       cholesterolMg: 0,
-      cholesterolDv: 0,
-      sodiumMg: 15,
-      sodiumDv: 0,
-      totalCarbG: 36,
-      totalCarbDv: 12,
-      dietaryFiberG: 1,
-      dietaryFiberDv: 4,
-      sugarsG: 26,
+            sodiumMg: 15,
+            totalCarbG: 36,
+            dietaryFiberG: 1,
+            totalSugarsG: 26,
       proteinG: 0,
-      vitaminADv: 10,
-      vitaminCDv: 10,
-      calciumDv: 0,
-      ironDv: 0,
+      legacyVitaminADvPercent: 10,
+      legacyVitaminCDvPercent: 10,
+            
     },
   },
   {
@@ -189,26 +201,18 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     nutrition: {
       ...LAB,
       calories: 130,
-      caloriesFromFat: 0,
-      totalFatG: 0,
-      totalFatDv: 0,
-      saturatedFatG: 0,
-      saturatedFatDv: 0,
-      transFatG: 0,
+            totalFatG: 0,
+            saturatedFatG: 0,
+            transFatG: 0,
       cholesterolMg: 0,
-      cholesterolDv: 0,
-      sodiumMg: 15,
-      sodiumDv: 0,
-      totalCarbG: 33,
-      totalCarbDv: 11,
-      dietaryFiberG: 0,
-      dietaryFiberDv: 0,
-      sugarsG: 27,
+            sodiumMg: 15,
+            totalCarbG: 33,
+            dietaryFiberG: 0,
+            totalSugarsG: 27,
       proteinG: 0,
-      vitaminADv: 0,
-      vitaminCDv: 10,
-      calciumDv: 0,
-      ironDv: 0,
+      legacyVitaminADvPercent: 0,
+      legacyVitaminCDvPercent: 10,
+            
     },
   },
   {
@@ -228,26 +232,18 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
       ...LAB,
       // Calorie value is not legible in the source scan; left null rather than guessed.
       calories: null,
-      caloriesFromFat: 0,
-      totalFatG: 0,
-      totalFatDv: 0,
-      saturatedFatG: 0,
-      saturatedFatDv: 0,
-      transFatG: 0,
+            totalFatG: 0,
+            saturatedFatG: 0,
+            transFatG: 0,
       cholesterolMg: 0,
-      cholesterolDv: 0,
-      sodiumMg: 10,
-      sodiumDv: 0,
-      totalCarbG: 28,
-      totalCarbDv: 9,
-      dietaryFiberG: 3,
-      dietaryFiberDv: 12,
-      sugarsG: 20,
+            sodiumMg: 10,
+            totalCarbG: 28,
+            dietaryFiberG: 3,
+            totalSugarsG: 20,
       proteinG: 0,
-      vitaminADv: 0,
-      vitaminCDv: 15,
-      calciumDv: 0,
-      ironDv: 0,
+      legacyVitaminADvPercent: 0,
+      legacyVitaminCDvPercent: 15,
+            
     },
   },
   {
@@ -266,26 +262,18 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     nutrition: {
       ...LAB,
       calories: 100,
-      caloriesFromFat: 0,
-      totalFatG: 0,
-      totalFatDv: 0,
-      saturatedFatG: 0,
-      saturatedFatDv: 0,
-      transFatG: 0,
+            totalFatG: 0,
+            saturatedFatG: 0,
+            transFatG: 0,
       cholesterolMg: 0,
-      cholesterolDv: 0,
-      sodiumMg: 20,
-      sodiumDv: 1,
-      totalCarbG: 24,
-      totalCarbDv: 8,
-      dietaryFiberG: 4,
-      dietaryFiberDv: 16,
-      sugarsG: 16,
+            sodiumMg: 20,
+            totalCarbG: 24,
+            dietaryFiberG: 4,
+            totalSugarsG: 16,
       proteinG: "<1",
-      vitaminADv: 0,
-      vitaminCDv: 2,
-      calciumDv: 0,
-      ironDv: 0,
+      legacyVitaminADvPercent: 0,
+      legacyVitaminCDvPercent: 2,
+            
     },
   },
   {
@@ -304,26 +292,18 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     nutrition: {
       ...LAB,
       calories: 130,
-      caloriesFromFat: 0,
-      totalFatG: 0,
-      totalFatDv: 0,
-      saturatedFatG: 0,
-      saturatedFatDv: 0,
-      transFatG: 0,
+            totalFatG: 0,
+            saturatedFatG: 0,
+            transFatG: 0,
       cholesterolMg: 0,
-      cholesterolDv: 0,
-      sodiumMg: 15,
-      sodiumDv: 0,
-      totalCarbG: 32,
-      totalCarbDv: 11,
-      dietaryFiberG: 2,
-      dietaryFiberDv: 8,
-      sugarsG: 15,
+            sodiumMg: 15,
+            totalCarbG: 32,
+            dietaryFiberG: 2,
+            totalSugarsG: 15,
       proteinG: 0,
-      vitaminADv: 0,
-      vitaminCDv: 90,
-      calciumDv: 0,
-      ironDv: 2,
+      legacyVitaminADvPercent: 0,
+      legacyVitaminCDvPercent: 90,
+            legacyIronDvPercent: 2,
     },
   },
   {
@@ -342,26 +322,18 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     nutrition: {
       ...LAB,
       calories: 120,
-      caloriesFromFat: 0,
-      totalFatG: 0,
-      totalFatDv: 0,
-      saturatedFatG: 0,
-      saturatedFatDv: 0,
-      transFatG: 0,
+            totalFatG: 0,
+            saturatedFatG: 0,
+            transFatG: 0,
       cholesterolMg: 0,
-      cholesterolDv: 0,
-      sodiumMg: 15,
-      sodiumDv: 0,
-      totalCarbG: 30,
-      totalCarbDv: 10,
-      dietaryFiberG: 0,
-      dietaryFiberDv: 0,
-      sugarsG: 22,
+            sodiumMg: 15,
+            totalCarbG: 30,
+            dietaryFiberG: 0,
+            totalSugarsG: 22,
       proteinG: 0,
-      vitaminADv: 2,
-      vitaminCDv: 50,
-      calciumDv: 0,
-      ironDv: 0,
+      legacyVitaminADvPercent: 2,
+      legacyVitaminCDvPercent: 50,
+            
     },
   },
   {
@@ -380,26 +352,18 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     nutrition: {
       ...LAB,
       calories: 140,
-      caloriesFromFat: 0,
-      totalFatG: 0,
-      totalFatDv: 0,
-      saturatedFatG: 0,
-      saturatedFatDv: 0,
-      transFatG: 0,
+            totalFatG: 0,
+            saturatedFatG: 0,
+            transFatG: 0,
       cholesterolMg: 0,
-      cholesterolDv: 0,
-      sodiumMg: 15,
-      sodiumDv: 0,
-      totalCarbG: 34,
-      totalCarbDv: 11,
-      dietaryFiberG: 2,
-      dietaryFiberDv: 8,
-      sugarsG: 20,
+            sodiumMg: 15,
+            totalCarbG: 34,
+            dietaryFiberG: 2,
+            totalSugarsG: 20,
       proteinG: 0,
-      vitaminADv: 0,
-      vitaminCDv: 10,
-      calciumDv: 0,
-      ironDv: 0,
+      legacyVitaminADvPercent: 0,
+      legacyVitaminCDvPercent: 10,
+            
     },
   },
   {
@@ -418,26 +382,18 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     nutrition: {
       ...LAB,
       calories: 110,
-      caloriesFromFat: 0,
-      totalFatG: 0,
-      totalFatDv: 0,
-      saturatedFatG: 0,
-      saturatedFatDv: 0,
-      transFatG: 0,
+            totalFatG: 0,
+            saturatedFatG: 0,
+            transFatG: 0,
       cholesterolMg: 0,
-      cholesterolDv: 0,
-      sodiumMg: 10,
-      sodiumDv: 0,
-      totalCarbG: 28,
-      totalCarbDv: 9,
-      dietaryFiberG: 1,
-      dietaryFiberDv: 4,
-      sugarsG: 20,
+            sodiumMg: 10,
+            totalCarbG: 28,
+            dietaryFiberG: 1,
+            totalSugarsG: 20,
       proteinG: 0,
-      vitaminADv: 0,
-      vitaminCDv: 50,
-      calciumDv: 0,
-      ironDv: 0,
+      legacyVitaminADvPercent: 0,
+      legacyVitaminCDvPercent: 50,
+            
     },
   },
   {
@@ -456,26 +412,18 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     nutrition: {
       ...LAB,
       calories: 100,
-      caloriesFromFat: 0,
-      totalFatG: 0,
-      totalFatDv: 0,
-      saturatedFatG: 0,
-      saturatedFatDv: 0,
-      transFatG: 0,
+            totalFatG: 0,
+            saturatedFatG: 0,
+            transFatG: 0,
       cholesterolMg: 0,
-      cholesterolDv: 0,
-      sodiumMg: 10,
-      sodiumDv: 0,
-      totalCarbG: 25,
-      totalCarbDv: 8,
-      dietaryFiberG: 0,
-      dietaryFiberDv: 0,
-      sugarsG: 16,
+            sodiumMg: 10,
+            totalCarbG: 25,
+            dietaryFiberG: 0,
+            totalSugarsG: 16,
       proteinG: 0,
-      vitaminADv: 0,
-      vitaminCDv: 0,
-      calciumDv: 0,
-      ironDv: 0,
+      legacyVitaminADvPercent: 0,
+      legacyVitaminCDvPercent: 0,
+            
     },
   },
   {
@@ -494,26 +442,18 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     nutrition: {
       ...LAB,
       calories: 120,
-      caloriesFromFat: 0,
-      totalFatG: 0,
-      totalFatDv: 0,
-      saturatedFatG: 0,
-      saturatedFatDv: 0,
-      transFatG: 0,
+            totalFatG: 0,
+            saturatedFatG: 0,
+            transFatG: 0,
       cholesterolMg: 0,
-      cholesterolDv: 0,
-      sodiumMg: 15,
-      sodiumDv: 0,
-      totalCarbG: 30,
-      totalCarbDv: 10,
-      dietaryFiberG: 0,
-      dietaryFiberDv: 0,
-      sugarsG: 21,
+            sodiumMg: 15,
+            totalCarbG: 30,
+            dietaryFiberG: 0,
+            totalSugarsG: 21,
       proteinG: 0,
-      vitaminADv: 2,
-      vitaminCDv: 50,
-      calciumDv: 0,
-      ironDv: 0,
+      legacyVitaminADvPercent: 2,
+      legacyVitaminCDvPercent: 50,
+            
     },
   },
   {
@@ -532,26 +472,18 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     nutrition: {
       ...LAB,
       calories: 120,
-      caloriesFromFat: 0,
-      totalFatG: 0,
-      totalFatDv: 0,
-      saturatedFatG: 0,
-      saturatedFatDv: 0,
-      transFatG: 0,
+            totalFatG: 0,
+            saturatedFatG: 0,
+            transFatG: 0,
       cholesterolMg: 0,
-      cholesterolDv: 0,
-      sodiumMg: 25,
-      sodiumDv: 1,
-      totalCarbG: 28,
-      totalCarbDv: 9,
-      dietaryFiberG: 0,
-      dietaryFiberDv: 0,
-      sugarsG: 21,
+            sodiumMg: 25,
+            totalCarbG: 28,
+            dietaryFiberG: 0,
+            totalSugarsG: 21,
       proteinG: 0,
-      vitaminADv: 40,
-      vitaminCDv: 40,
-      calciumDv: 0,
-      ironDv: 0,
+      legacyVitaminADvPercent: 40,
+      legacyVitaminCDvPercent: 40,
+            
     },
   },
 ];

@@ -25,7 +25,7 @@ import { StatGrid } from "@/components/ui/StatGrid";
 export const metadata: Metadata = {
   title: "The product",
   description:
-    "What Fruiticana is, the original fruit flavors, historical ingredients, and 2008 Nutrition Facts panels for school review.",
+    "What Fruiticana is, the original fruit flavors, historical ingredients, and 2026-format Nutrition Information panels (historical 2008 lab data) for school review.",
   alternates: { canonical: "/product" },
 };
 
@@ -78,7 +78,7 @@ export default async function ProductPage({
           title="What's actually in Fruiticana?"
           description={ingredientsSectionIntro}
         />
-        <HistoricalNotice className="mt-8 max-w-3xl" label="2007 recipe / 2008 panels">
+        <HistoricalNotice className="mt-8 max-w-3xl" label="2007 recipe / historical lab panels">
           {currentVerificationNotice}
         </HistoricalNotice>
         <div className="mt-8">
@@ -91,7 +91,7 @@ export default async function ProductPage({
       <Section id="servings" tone="cream-100" className="scroll-mt-24">
         <SectionHeading
           title="Historical serving information"
-          description="The record emphasizes moderate single-serving portions. A 4 oz (1/2 cup) cup matches the 2008 Nutrition Facts panels. Whether that format applies to the proposed machine program still needs to be confirmed."
+          description="The record emphasizes moderate single-serving portions. A 4 oz (1/2 cup) cup matches the historical laboratory serving on the nutrition panels. Whether that format applies to the proposed machine program still needs to be confirmed."
         />
         <ul className="mt-10 grid gap-5 sm:grid-cols-1 lg:max-w-md">
           {formats.map((format) => (
@@ -104,8 +104,8 @@ export default async function ProductPage({
 
       <Section id="nutrition" className="scroll-mt-24">
         <SectionHeading
-          title="Nutrition Facts panels"
-          description="Select a flavor to view its transcribed 2008 Nutrition Facts panel. Banana calories stay blank because the source scan was illegible. Current testing is needed before launch."
+          title="Nutrition Information — 2026 FDA Format"
+          description="Select a flavor to view historical laboratory nutrient values presented with current FDA labeling conventions. Banana calories stay blank because the source scan was illegible. Added sugars, vitamin D, potassium, and mineral amounts still need current verification."
         />
         <HistoricalNotice className="mt-8 max-w-3xl" label="Needs current testing">
           {currentVerificationNotice}
@@ -113,10 +113,10 @@ export default async function ProductPage({
         <StatGrid
           className="mt-10"
           items={glance}
-          aria-label="2008 nutrition snapshot"
+          aria-label="Historical nutrition snapshot (2026 FDA %DV)"
         />
         <p className="info-copy mt-6 max-w-3xl">
-          Every 2008 panel recorded {snapshot.allZeroFat ? "0 g total fat" : "see panels"},{" "}
+          Every historical panel recorded {snapshot.allZeroFat ? "0 g total fat" : "see panels"},{" "}
           {snapshot.allZeroSaturatedFat ? "0 g saturated fat" : "see panels"},{" "}
           {snapshot.allZeroTransFat ? "0 g trans fat" : "see panels"}, and{" "}
           {snapshot.allZeroCholesterol ? "0 mg cholesterol" : "see panels"} per{" "}

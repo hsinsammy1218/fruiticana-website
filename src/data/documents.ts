@@ -83,9 +83,9 @@ export const documents: HistoricalDocument[] = [
     title: "Nutritional analysis",
     period: "2008",
     summary:
-      "Independent Nutrition Facts panels for all 12 flavors (report #20080318F).",
+      "Independent laboratory analysis for all 12 flavors (report #20080318F), presented on-site in 2026 FDA nutrition format.",
     clarification:
-      "These nutrition results are shown on the Product & Nutrition page.",
+      "Live panels use historical 2008 lab values with current FDA labeling conventions — not a current product label.",
     category: "nutrition",
     image: "/images/documents/doc-laboratory-nutritional-analysis.webp",
     imageAlt:
@@ -179,7 +179,7 @@ export const resourceCategoryMeta: {
     id: "nutrition",
     title: "Nutrition",
     description:
-      "2008 Nutrition Facts panels and the school kitchen ingredient recipe.",
+      "2026-format nutrition panels (historical 2008 lab data) and the school kitchen ingredient recipe.",
   },
   {
     id: "school-program",

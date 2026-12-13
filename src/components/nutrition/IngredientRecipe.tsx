@@ -87,7 +87,7 @@ export function IngredientRecipe({
             <li className="flex gap-3">
               <span className="font-bold text-green-deep">3.</span>
               <span>
-                2008 Nutrition Facts panels used a 4 oz (½ cup) laboratory serving.
+                Historical laboratory panels and the 2026-format presentation use a 4 oz (½ cup) serving.
               </span>
             </li>
             <li className="flex gap-3">

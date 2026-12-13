@@ -156,7 +156,7 @@ export const trustHub = {
     {
       label: "Nutrition",
       href: "/product#nutrition",
-      description: "2008 Nutrition Facts panels for school review.",
+      description: "2026-format nutrition panels (historical 2008 lab) for school review.",
     },
     {
       label: "Ingredients",

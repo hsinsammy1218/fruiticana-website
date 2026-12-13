@@ -2,34 +2,33 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { NutritionPanel } from "@/components/nutrition/NutritionPanel";
 import { getFlavor } from "@/data/flavors";
+import {
+  NUTRITION_DISCLOSURE_2026,
+  NUTRITION_HEADING_2026,
+} from "@/lib/nutrition-panel-model";
 
 describe("NutritionPanel", () => {
-  it("renders the full 2008 Nutrition Facts panel for a flavor", () => {
+  it("renders the 2026 FDA-format panel for a flavor", () => {
     const mango = getFlavor("mango");
     if (!mango) throw new Error("mango flavor missing");
 
     render(<NutritionPanel flavor={mango} />);
 
     expect(screen.getByRole("heading", { name: "Mango" })).toBeInTheDocument();
-    expect(screen.getByText("Nutrition analysis (2008)")).toBeInTheDocument();
+    expect(screen.getByText(/historical lab data \(2008\)/i)).toBeInTheDocument();
+    expect(screen.getByText(NUTRITION_HEADING_2026)).toBeInTheDocument();
+    expect(screen.getByText(NUTRITION_DISCLOSURE_2026)).toBeInTheDocument();
     expect(screen.getByText(/1\/2 cup \(4 oz\)/)).toBeInTheDocument();
     expect(screen.getByText("Calories")).toBeInTheDocument();
     expect(screen.getByText("150")).toBeInTheDocument();
-    expect(screen.getByText(/calories from fat/i)).toBeInTheDocument();
+    expect(screen.queryByText(/calories from fat/i)).not.toBeInTheDocument();
     expect(screen.getByText("Total Fat")).toBeInTheDocument();
-    expect(screen.getByText("Saturated Fat")).toBeInTheDocument();
-    expect(screen.getByText("Trans Fat")).toBeInTheDocument();
-    expect(screen.getByText("Cholesterol")).toBeInTheDocument();
-    expect(screen.getByText("Sodium")).toBeInTheDocument();
-    expect(screen.getByText("Total Carbohydrate")).toBeInTheDocument();
-    expect(screen.getByText("Dietary Fiber")).toBeInTheDocument();
-    expect(screen.getByText("Sugars")).toBeInTheDocument();
-    expect(screen.getByText("Protein")).toBeInTheDocument();
-    expect(screen.getByText("Vitamin A")).toBeInTheDocument();
-    expect(screen.getByText("Vitamin C")).toBeInTheDocument();
-    expect(screen.getByText("Calcium")).toBeInTheDocument();
-    expect(screen.getByText("Iron")).toBeInTheDocument();
-    expect(screen.getByText(/independent 2008 analysis/i)).toBeInTheDocument();
+    expect(screen.getByText("Total Sugars")).toBeInTheDocument();
+    expect(screen.getByText("Includes Added Sugars")).toBeInTheDocument();
+    expect(screen.getByText("Vitamin D")).toBeInTheDocument();
+    expect(screen.getByText("Potassium")).toBeInTheDocument();
+    expect(screen.getByText(/laboratory report #20080318F/i)).toBeInTheDocument();
+    expect(screen.getByText(/2,000 calories a day is used for general nutrition advice/i)).toBeInTheDocument();
   });
 
   it("leaves Banana calories blank rather than guessing", () => {

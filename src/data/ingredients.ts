@@ -41,7 +41,7 @@ export const recipeIngredients: RecipeIngredient[] = [
 export const historicalIngredients = recipeIngredients;
 
 export const recipeYield =
-  "Historical recipe lineup associated with Fruiticana Creamless Ice Cream, including a 4 oz laboratory serving on 2008 Nutrition Facts panels.";
+  "Historical recipe lineup associated with Fruiticana Creamless Ice Cream, including a 4 oz laboratory serving used on the site's nutrition panels.";
 
 export const recipeIntro =
   "A fruit-first ingredient list from 2007 product pages, shared for school review. It is not a current kitchen SOP for the proposed machine program.";
@@ -56,7 +56,7 @@ export const wheatProteinFlag =
   "Wheat protein is on the recipe list. Confirm gluten status with your current Fruiticana formulation before serving students.";
 
 export const currentVerificationNotice =
-  "The Nutrition Facts on this site are from a 2008 laboratory analysis. The ingredient list is from 2007 product pages. Fruiticana needs current testing before launch for calories, fat, fiber, total sugar, added sugar, dairy and lactose status, and allergens. Wheat protein appears on the 2007 list. Added sugar was not reported as a separate line on those panels.";
+  "Nutrition on this site is presented in the 2026 FDA format using values transcribed from a 2008 laboratory analysis. The ingredient list is from 2007 product pages. Current formulation verification is pending for calories (where missing), added sugars, vitamin D, potassium, calcium and iron amounts, dairy and lactose status, and allergens. Wheat protein appears on the 2007 list. Added sugars were not reported separately on the 2008 panels.";
 
 export const ingredientsSectionIntro =
   "A fruit-first 2007 ingredient list for school review. Confirm the mix and allergens against a current Fruiticana formulation before any service.";

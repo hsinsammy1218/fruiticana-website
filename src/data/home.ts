@@ -128,7 +128,7 @@ export const cupCopy = {
     {
       label: "Nutrition",
       href: "/product#nutrition",
-      description: "2008 Nutrition Facts panels for school review.",
+      description: "2026-format nutrition panels (historical 2008 lab) for school review.",
     },
     {
       label: "Servings",
@@ -149,7 +149,7 @@ export const healthCopy = {
   description:
     "Better food choices work best when students actually want to eat them. Fruiticana is meant to sit where fruit, taste, and fun meet — so a health-conscious choice can still feel exciting.",
   notice:
-    "Figures below come from 2008 Nutrition Facts panels and a 2007 ingredient list. Current testing is needed before launch for calories, fat, fiber, total sugar, added sugar, dairy and lactose status, and allergens.",
+    "Figures below come from historical 2008 laboratory data (presented in 2026 FDA format) and a 2007 ingredient list. Current verification is pending for calories, added sugars, vitamin D, potassium, dairy and lactose status, and allergens.",
   nutritionCta: { label: "See the Nutrition Information", href: "/product#nutrition" },
   ingredientsCta: { label: "What's actually in Fruiticana?", href: "/product#ingredients" },
 } as const;
@@ -219,7 +219,7 @@ export const trustCopy = {
   eyebrow: "Supporting documents",
   title: "A documented Connecticut chapter, shared for review",
   description:
-    "School teams can read the 2003–2005 Connecticut Team Nutrition Healthy Snack pilot letter, later local-school service notes, and independent 2008 Nutrition Facts panels for all 12 original flavors. These are historical records — not current certifications.",
+    "School teams can read the 2003–2005 Connecticut Team Nutrition Healthy Snack pilot letter, later local-school service notes, and nutrition panels for all 12 original flavors (historical 2008 lab data in 2026 FDA format). These are historical records — not current certifications.",
   docsCta: { label: "View Documentation", href: "/resources" },
   nutritionCta: { label: "View Nutrition Information", href: "/product#nutrition" },
 } as const;

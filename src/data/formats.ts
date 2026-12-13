@@ -20,7 +20,7 @@ export const formats: ProductFormat[] = [
     name: "Historical laboratory serving (4 oz)",
     amount: "4 oz",
     description:
-      "A 4 oz (1/2 cup) cup matching the 2008 Nutrition Facts serving size. This is the historical institutional serving on record. Whether it applies to the proposed machine program still needs to be confirmed.",
+      "A 4 oz (1/2 cup) cup matching the historical laboratory serving on the nutrition panels. Whether it applies to the proposed machine program still needs to be confirmed.",
     icon: "cup",
     institutional: true,
   },

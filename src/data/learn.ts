@@ -81,7 +81,8 @@ export const learnModules = [
   {
     id: "labels",
     title: "How to read a Nutrition Facts panel",
-    summary: "Label literacy using Fruiticana's 2008 Nutrition Facts panels as dated examples.",
+    summary:
+      "Label literacy using Fruiticana's 2026-format nutrition panels — historical 2008 lab data with current FDA conventions.",
   },
   {
     id: "case-study",
@@ -271,14 +272,19 @@ export const labelTerms: LabelTerm[] = [
       "The three macronutrients. Fruit-based desserts often get most of their calories from carbohydrate (including natural fruit sugars).",
   },
   {
+    term: "Total sugars and added sugars",
+    meaning:
+      "Current FDA labels separate total sugars from added sugars (with its own % Daily Value). Fruiticana shows historical total sugars from 2008 testing; added sugars are marked pending verification until current analysis exists.",
+  },
+  {
     term: "Vitamins and minerals",
     meaning:
-      "Micronutrients listed as % Daily Value. Different fruits contribute different amounts — which is why comparing panels is a useful classroom exercise.",
+      "Vitamin D, calcium, iron, and potassium are required on current FDA labels. Optional vitamins may appear when data exists. Values marked pending verification are not invented.",
   },
   {
     term: "Source and date",
     meaning:
-      "Scientists always ask when data was collected and by whom. Fruiticana's panels are from report #20080318F (March 18, 2008). Use them as classroom examples for reading Nutrition Facts panels.",
+      "Scientists always ask when data was collected and by whom. Fruiticana's nutrient numbers are from report #20080318F (March 18, 2008) and are displayed using 2026 FDA labeling conventions — not as proof of today's formulation.",
   },
 ];
 
