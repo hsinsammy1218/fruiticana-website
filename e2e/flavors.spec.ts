@@ -32,6 +32,15 @@ test.describe("flavors", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Mango" })).toBeVisible();
     await expect(page.getByRole("link", { name: "All flavors" })).toBeVisible();
     await expect(
+      page.getByText(
+        "Ripe mango shines in this cream-less frozen scoop — golden, tropical, and juicy from the first spoonful.",
+        { exact: true },
+      ),
+    ).toBeVisible();
+    await expect(page.getByText(/original documented lineup/i)).toHaveCount(0);
+    await expect(page.getByText(/rights-cleared product photo/i)).toHaveCount(0);
+    await expect(page.getByText(/commercial product label/i)).toHaveCount(0);
+    await expect(
       page.getByRole("heading", { name: "Nutrition Facts" }),
     ).toBeVisible();
     await expect(page.getByText("Calories", { exact: true })).toBeVisible();

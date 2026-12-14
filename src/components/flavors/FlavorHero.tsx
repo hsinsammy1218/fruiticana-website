@@ -52,10 +52,7 @@ export function FlavorHero({ flavor }: { flavor: Flavor }) {
               <FlavorImage flavor={flavor} priority fill className="object-center" />
             </div>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-              {flavor.name} is part of the original documented lineup. The fruit
-              photo stands in until a rights-cleared product photo is available.
-              Nutrition Information is shown in 2026 FDA format with the required
-              source disclosure — not a current commercial product label.
+              {flavor.blurb}
             </p>
           </div>
 

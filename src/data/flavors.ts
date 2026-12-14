@@ -84,6 +84,12 @@ export type Flavor = {
   tagline: string;
   description: string;
   detail: string;
+  /**
+   * Short customer-facing copy under the flavor photo on the product sheet.
+   * Sensory and product-line language only — no health, allergen, sourcing,
+   * or current-label claims.
+   */
+  blurb: string;
   image: string;
   imageAlt: string;
   featured: boolean;
@@ -134,6 +140,8 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     description: "Mellow, honeyed apricot with a gentle tang.",
     detail:
       "A smooth scoop built around the soft, sun-ripened sweetness of apricot - delicate, golden, and never heavy.",
+    blurb:
+      "Soft apricot brings a gentle orchard sweetness to this cream-less frozen treat — golden, mellow, and lightly tangy.",
     image: "/images/flavors/apricot.webp",
     imageAlt: "Fresh ripe apricots",
     featured: false,
@@ -164,6 +172,8 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     description: "Ripe, juicy mango with a velvety finish.",
     detail:
       "Peak-season mango blended into a silky frozen scoop - bright, tropical, and endlessly refreshing.",
+    blurb:
+      "Ripe mango shines in this cream-less frozen scoop — golden, tropical, and juicy from the first spoonful.",
     image: "/images/flavors/mango.webp",
     imageAlt: "Fresh ripe mango fruit",
     featured: true,
@@ -194,6 +204,8 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     description: "Sun-ripe pineapple with a lively snap.",
     detail:
       "Juicy pineapple turns tart-sweet and creamy - a tropical scoop with a refreshing edge.",
+    blurb:
+      "Juicy pineapple gives this cream-less frozen treat a tart-sweet tropical snap — bright, sunny, and refreshing.",
     image: "/images/flavors/pineapple.webp",
     imageAlt: "Fresh pineapple fruit",
     featured: true,
@@ -224,6 +236,8 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     description: "Creamy banana, naturally sweet.",
     detail:
       "Ripe banana gives this scoop a naturally smooth, mellow sweetness - comforting and easy to love.",
+    blurb:
+      "Ripe banana makes a mellow cream-less frozen scoop — smooth, comforting, and easy to love.",
     image: "/images/flavors/banana.webp",
     imageAlt: "Fresh ripe bananas",
     featured: false,
@@ -255,6 +269,8 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     description: "Rich, mellow sweetness from the vine.",
     detail:
       "An unexpected favorite - the deep, caramel-like sweetness of raisin in a smooth frozen scoop.",
+    blurb:
+      "Deep raisin sweetness fills this cream-less frozen treat — rich, mellow, and warmly unexpected.",
     image: "/images/flavors/raisin.webp",
     imageAlt: "Plump raisins",
     featured: false,
@@ -285,6 +301,8 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     description: "Bright, ripe strawberry - a timeless favorite.",
     detail:
       "Ripe strawberries make a bright, fragrant scoop that tastes like the best of summer.",
+    blurb:
+      "Ripe strawberry turns into a classic cream-less frozen scoop — bright, fragrant, and full of summer berry flavor.",
     image: "/images/flavors/strawberry.webp",
     imageAlt: "Fresh ripe strawberries",
     featured: true,
@@ -315,6 +333,8 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     description: "Zesty lemonade with a refreshing bite.",
     detail:
       "All the zip of a cold glass of lemonade, frozen into a bright, palate-cleansing scoop.",
+    blurb:
+      "Cool lemonade zest lights up this cream-less frozen treat — crisp, citrusy, and wonderfully refreshing.",
     image: "/images/flavors/lemonade.webp",
     imageAlt: "Fresh lemons",
     featured: false,
@@ -345,6 +365,8 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     description: "Plump blueberries, cool and mellow.",
     detail:
       "Sweet-tart blueberries fold into a smooth, deep-purple scoop with a mellow berry finish.",
+    blurb:
+      "Plump blueberries lend a deep berry note to this cream-less frozen scoop — gently sweet with a cool, mellow finish.",
     image: "/images/flavors/blueberry.webp",
     imageAlt: "Fresh blueberries",
     featured: true,
@@ -375,6 +397,8 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     description: "Bittersweet grapefruit, bright and clean.",
     detail:
       "Ruby grapefruit brings a crisp, bittersweet brightness - refreshing and grown-up.",
+    blurb:
+      "Bittersweet grapefruit keeps this cream-less frozen treat bright and clean — crisp citrus with a grown-up edge.",
     image: "/images/flavors/grapefruit.webp",
     imageAlt: "Fresh pink grapefruit",
     featured: false,
@@ -405,6 +429,8 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     description: "Cool, crisp apple - clean and simple.",
     detail:
       "Crisp orchard apple in a clean, refreshing scoop - simple and satisfying.",
+    blurb:
+      "Crisp orchard apple becomes a simple cream-less frozen scoop — cool, clean, and quietly satisfying.",
     image: "/images/flavors/apple.webp",
     imageAlt: "Fresh red apples",
     featured: false,
@@ -435,6 +461,8 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     description: "Juicy orange, sweet and sunny.",
     detail:
       "Sweet, juicy orange delivers a sunny citrus scoop that's bright from the first bite.",
+    blurb:
+      "Sweet sunny orange fills this cream-less frozen treat — juicy citrus flavor in a smooth, cheerful scoop.",
     image: "/images/flavors/orange.webp",
     imageAlt: "Fresh ripe oranges",
     featured: true,
@@ -465,6 +493,8 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     description: "Ripe cantaloupe, mellow and juicy.",
     detail:
       "Ripe cantaloupe makes a softly sweet, juicy melon scoop - cool and unexpectedly elegant.",
+    blurb:
+      "Ripe cantaloupe makes a softly sweet cream-less frozen scoop — juicy melon flavor that feels cool and elegant.",
     image: "/images/flavors/cantaloupe.webp",
     imageAlt: "Fresh ripe cantaloupe",
     featured: true,
