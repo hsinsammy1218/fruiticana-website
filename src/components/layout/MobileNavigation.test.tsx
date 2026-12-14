@@ -76,4 +76,15 @@ describe("MobileNavigation", () => {
     await user.click(screen.getByRole("button", { name: "Close menu" }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
+
+  it("portals the drawer to document.body and locks scroll", () => {
+    render(<MobileNavigation open onClose={() => undefined} activeHref="/" />);
+
+    const dialog = screen.getByRole("dialog", { name: "Site menu" });
+    expect(dialog.closest("[data-mobile-nav-root]")?.parentElement).toBe(
+      document.body,
+    );
+    expect(document.body.style.overflow).toBe("hidden");
+    expect(document.documentElement.style.overflow).toBe("hidden");
+  });
 });
