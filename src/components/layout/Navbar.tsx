@@ -37,73 +37,84 @@ export function Navbar() {
   }, []);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 border-b transition-colors duration-300",
-        scrolled
-          ? "border-line bg-cream/90 backdrop-blur supports-[backdrop-filter]:bg-cream/75"
-          : "border-transparent bg-cream",
-      )}
-    >
-      <BrandBar />
-      <Container className="flex h-18 items-center justify-between gap-3 sm:h-20">
-        <Logo className="text-green-deep" />
+    <>
+      <header
+        className={cn(
+          "relative sticky top-0 z-40 border-b transition-colors duration-300",
+          scrolled ? "border-line" : "border-transparent",
+        )}
+      >
+        {/* Keep backdrop-filter off the header element itself — it creates a
+            containing block that traps position:fixed descendants (mobile drawer). */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-0 -z-10 transition-colors duration-300",
+            scrolled
+              ? "bg-cream/90 backdrop-blur supports-[backdrop-filter]:bg-cream/75"
+              : "bg-cream",
+          )}
+        />
+        <BrandBar />
+        <Container className="flex h-18 items-center justify-between gap-3 sm:h-20">
+          <Logo className="text-green-deep" />
 
-        <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-0.5">
-            {desktopNav.map((item) => {
-              const isActive = isNavItemActive(pathname, item.href);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive ? "page" : undefined}
-                    className={cn(
-                      "relative whitespace-nowrap rounded-md px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-sm",
-                      isActive
-                        ? "text-green-deep"
-                        : "text-muted hover:text-green-deep",
-                    )}
-                  >
-                    {item.label}
-                    <span
+          <nav aria-label="Primary" className="hidden lg:block">
+            <ul className="flex items-center gap-0.5">
+              {desktopNav.map((item) => {
+                const isActive = isNavItemActive(pathname, item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-green transition-transform duration-200",
-                        isActive ? "scale-x-100" : "scale-x-0",
+                        "relative whitespace-nowrap rounded-md px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 xl:text-sm",
+                        isActive
+                          ? "text-green-deep"
+                          : "text-muted hover:text-green-deep",
                       )}
-                    />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+                    >
+                      {item.label}
+                      <span
+                        className={cn(
+                          "absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-green transition-transform duration-200",
+                          isActive ? "scale-x-100" : "scale-x-0",
+                        )}
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-        <div className="flex items-center gap-2">
-          <Button href={navCta.href} className="hidden lg:inline-flex">
-            {navCta.label}
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button href={navCta.href} className="hidden lg:inline-flex">
+              {navCta.label}
+            </Button>
 
-          <button
-            ref={openButtonRef}
-            type="button"
-            onClick={() => setMenuPath(pathname)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-green-deep hover:bg-green-deep/5 lg:hidden"
-            aria-label="Open menu"
-            aria-expanded={open}
-            aria-haspopup="dialog"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M4 7h16M4 12h16M4 17h16"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
-          </button>
-        </div>
-      </Container>
+            <button
+              ref={openButtonRef}
+              type="button"
+              onClick={() => setMenuPath(pathname)}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-green-deep hover:bg-green-deep/5 lg:hidden"
+              aria-label="Open menu"
+              aria-expanded={open}
+              aria-haspopup="dialog"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 7h16M4 12h16M4 17h16"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </Container>
+      </header>
 
       <MobileNavigation
         open={open}
@@ -114,6 +125,6 @@ export function Navbar() {
         onNavigate={() => setMenuPath(null)}
         activeHref={pathname}
       />
-    </header>
+    </>
   );
 }

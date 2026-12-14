@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { isNavItemActive, mobileNav, navCta } from "@/data/navigation";
@@ -24,13 +25,18 @@ export function MobileNavigation({
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  // Lock body scroll while the drawer is open.
+  // Lock body (and html) scroll while the drawer is open.
   useEffect(() => {
     if (!open) return;
-    const original = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const body = document.body;
+    const root = document.documentElement;
+    const previousBodyOverflow = body.style.overflow;
+    const previousRootOverflow = root.style.overflow;
+    body.style.overflow = "hidden";
+    root.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = original;
+      body.style.overflow = previousBodyOverflow;
+      root.style.overflow = previousRootOverflow;
     };
   }, [open]);
 
@@ -69,31 +75,29 @@ export function MobileNavigation({
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
-    <div className="fixed inset-0 z-50 lg:hidden">
-      {/* Backdrop */}
+  const drawer = (
+    <div className="fixed inset-0 z-50 lg:hidden" data-mobile-nav-root="">
+      {/* Backdrop — dims and blocks interaction with page content */}
       <div
-        className={cn(
-          "absolute inset-0 bg-green-deep/40 transition-opacity duration-300",
-          "opacity-100",
-        )}
+        className="absolute inset-0 bg-green-deep/45"
         onClick={onClose}
+        aria-hidden="true"
       />
 
-      {/* Panel */}
+      {/* Full-height drawer panel */}
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
         className={cn(
-          "absolute inset-y-0 right-0 flex w-[min(20rem,86vw)] flex-col bg-cream shadow-hover transition-transform duration-300",
-          "translate-x-0",
+          "absolute inset-y-0 right-0 flex h-dvh max-h-dvh w-[min(20rem,86vw)] flex-col",
+          "bg-cream text-green-deep shadow-hover",
         )}
       >
-        <div className="flex items-center justify-between border-b border-line px-5 py-4">
+        <div className="flex shrink-0 items-center justify-between border-b border-line px-5 py-4">
           <span className="font-sans text-lg font-bold text-green-deep">
             Menu
           </span>
@@ -115,7 +119,7 @@ export function MobileNavigation({
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-2 py-4" aria-label="Primary">
+        <nav className="min-h-0 flex-1 overflow-y-auto px-2 py-4" aria-label="Primary">
           <ul className="flex flex-col gap-1">
             {mobileNav.map((item) => {
               const isActive = isNavItemActive(activeHref, item.href);
@@ -140,7 +144,7 @@ export function MobileNavigation({
           </ul>
         </nav>
 
-        <div className="border-t border-line p-4">
+        <div className="shrink-0 border-t border-line p-4">
           <Button href={navCta.href} size="lg" className="w-full" onClick={handleNavigate}>
             {navCta.label}
           </Button>
@@ -148,4 +152,7 @@ export function MobileNavigation({
       </div>
     </div>
   );
+
+  // Portal to body so sticky header backdrop-filter cannot trap position:fixed.
+  return createPortal(drawer, document.body);
 }
