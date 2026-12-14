@@ -59,6 +59,13 @@ test.describe("nutrition", () => {
     await expect(
       page.locator("#nutrition").getByRole("link", { name: "Strawberry", exact: true }),
     ).toHaveAttribute("aria-current", "true");
+    await expect(
+      page.locator("#nutrition").getByText("Potassium", { exact: true }),
+    ).toBeVisible();
+    await expect(page.locator("#nutrition").getByText("140mg", { exact: true })).toBeVisible();
+    await expect(
+      page.locator("#nutrition").getByText(/calculated from USDA data/i).first(),
+    ).toBeVisible();
   });
 
   test("preserves flavor deep links through the nutrition redirect", async ({

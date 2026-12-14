@@ -1,4 +1,5 @@
 import { PENDING_VERIFICATION, type NutritionLabelMetadata } from "@/lib/fda-reference";
+import { servingMineralsForFlavor } from "@/data/usda-nutrients";
 
 /**
  * Flavor catalog.
@@ -11,6 +12,11 @@ import { PENDING_VERIFICATION, type NutritionLabelMetadata } from "@/lib/fda-ref
  * that PDF (Northeast Laboratories, Inc., report #20080318F, dated 2008-03-18).
  * They are labeled HISTORICAL everywhere in the UI and MUST be re-verified
  * against the current formulation before being published as a product label.
+ *
+ * Vitamin D, calcium, iron, and potassium quantitative amounts are calculated
+ * from USDA FoodData Central raw-fruit values (see `usda-nutrients.ts`) for a
+ * 90 g fruit serving — not from the 2008 lab report — and are marked as such
+ * on the panel. Formulation verification remains pending.
  *
  * Images are high-quality fruit photography in WebP
  * (`/images/flavors/<slug>.webp`) representing each flavor.
@@ -119,16 +125,16 @@ const LAB = {
   servingSize: LABEL_META.servingSize,
   servingGrams: LABEL_META.servingGrams,
   addedSugarsG: PENDING_VERIFICATION,
-  vitaminDMcg: PENDING_VERIFICATION,
-  calciumMg: PENDING_VERIFICATION,
-  ironMg: PENDING_VERIFICATION,
-  potassiumMg: PENDING_VERIFICATION,
   vitaminAMcg: PENDING_VERIFICATION,
   vitaminCMg: PENDING_VERIFICATION,
   lab: LABEL_META.lab,
   reportNumber: LABEL_META.reportNumber,
   reportDate: LABEL_META.laboratoryAnalysisDate,
 };
+
+function withUsdaMinerals(slug: string) {
+  return servingMineralsForFlavor(slug);
+}
 
 const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
   {
@@ -148,6 +154,7 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     status: "original",
     nutrition: {
       ...LAB,
+      ...withUsdaMinerals("apricot"),
       calories: 100,
             totalFatG: 0,
             saturatedFatG: 0,
@@ -180,6 +187,7 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     status: "original",
     nutrition: {
       ...LAB,
+      ...withUsdaMinerals("mango"),
       calories: 150,
             totalFatG: 0,
             saturatedFatG: 0,
@@ -212,6 +220,7 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     status: "original",
     nutrition: {
       ...LAB,
+      ...withUsdaMinerals("pineapple"),
       calories: 130,
             totalFatG: 0,
             saturatedFatG: 0,
@@ -244,6 +253,7 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     status: "original",
     nutrition: {
       ...LAB,
+      ...withUsdaMinerals("banana"),
       // Calorie value is not legible in the source scan; left null rather than guessed.
       calories: null,
             totalFatG: 0,
@@ -277,6 +287,7 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     status: "original",
     nutrition: {
       ...LAB,
+      ...withUsdaMinerals("raisin"),
       calories: 100,
             totalFatG: 0,
             saturatedFatG: 0,
@@ -309,6 +320,7 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     status: "original",
     nutrition: {
       ...LAB,
+      ...withUsdaMinerals("strawberry"),
       calories: 130,
             totalFatG: 0,
             saturatedFatG: 0,
@@ -341,6 +353,7 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     status: "original",
     nutrition: {
       ...LAB,
+      ...withUsdaMinerals("lemonade"),
       calories: 120,
             totalFatG: 0,
             saturatedFatG: 0,
@@ -373,6 +386,7 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     status: "original",
     nutrition: {
       ...LAB,
+      ...withUsdaMinerals("blueberry"),
       calories: 140,
             totalFatG: 0,
             saturatedFatG: 0,
@@ -405,6 +419,7 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     status: "original",
     nutrition: {
       ...LAB,
+      ...withUsdaMinerals("grapefruit"),
       calories: 110,
             totalFatG: 0,
             saturatedFatG: 0,
@@ -437,6 +452,7 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     status: "original",
     nutrition: {
       ...LAB,
+      ...withUsdaMinerals("apple"),
       calories: 100,
             totalFatG: 0,
             saturatedFatG: 0,
@@ -469,6 +485,7 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     status: "original",
     nutrition: {
       ...LAB,
+      ...withUsdaMinerals("orange"),
       calories: 120,
             totalFatG: 0,
             saturatedFatG: 0,
@@ -501,6 +518,7 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     status: "original",
     nutrition: {
       ...LAB,
+      ...withUsdaMinerals("cantaloupe"),
       calories: 120,
             totalFatG: 0,
             saturatedFatG: 0,

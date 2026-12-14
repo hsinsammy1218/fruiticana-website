@@ -149,7 +149,7 @@ export const healthCopy = {
   description:
     "Better food choices work best when students actually want to eat them. Fruiticana is meant to sit where fruit, taste, and fun meet — so a health-conscious choice can still feel exciting.",
   notice:
-    "Figures below come from historical laboratory data presented in 2026 FDA format and a 2007 ingredient list. Current formulation verification is pending for calories, added sugars, vitamin D, potassium, dairy and lactose status, and allergens.",
+    "Figures below come from historical laboratory data presented in 2026 FDA format and a 2007 ingredient list. Current formulation verification is pending for calories, added sugars, dairy and lactose status, and allergens. Vitamin D, calcium, iron, and potassium on the panels are calculated from USDA FoodData Central where available.",
   nutritionCta: { label: "See the Nutrition Information", href: "/product#nutrition" },
   ingredientsCta: { label: "What's actually in Fruiticana?", href: "/product#ingredients" },
 } as const;

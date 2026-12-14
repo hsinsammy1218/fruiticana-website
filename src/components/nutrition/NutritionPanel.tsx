@@ -9,12 +9,14 @@ function Row({
   percentDv,
   indent,
   strong,
+  note,
 }: {
   label: string;
   amount: string;
   percentDv?: string;
   indent?: boolean;
   strong?: boolean;
+  note?: string;
 }) {
   const pending = amount === PENDING_VERIFICATION;
   return (
@@ -34,6 +36,11 @@ function Row({
         >
           {amount}
         </span>
+        {note ? (
+          <span className="ml-1 text-[0.6875rem] font-normal italic text-muted sm:text-xs">
+            ({note})
+          </span>
+        ) : null}
       </span>
       {percentDv ? (
         <span className="shrink-0 font-semibold text-green-deep">{percentDv}</span>
@@ -107,6 +114,7 @@ export function NutritionPanel({ flavor }: { flavor: Flavor }) {
               label={item.label}
               amount={item.amount}
               percentDv={item.percentDv}
+              note={item.note}
             />
           ))}
         </div>
