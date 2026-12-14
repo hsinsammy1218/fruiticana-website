@@ -42,8 +42,20 @@ test.describe("flavors", () => {
     await expect(
       page.getByText("Nutrition Information — 2026 FDA Format", { exact: true }),
     ).toBeVisible();
-    await expect(page.getByText("Report number")).toBeVisible();
-    await expect(page.getByText("20080318F")).toBeVisible();
+    await expect(
+      page.getByText(
+        "Presented using current FDA nutrition labeling standards. Based on historical laboratory data; current formulation verification is pending.",
+        { exact: true },
+      ),
+    ).toBeVisible();
+    await expect(page.getByText("Nutrient source", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("Verification status", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("Laboratory analysis date", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("Labeling standard", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("Calculation date", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("Formulation version", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("Report number", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("20080318F", { exact: true })).toHaveCount(0);
     await expect(
       page.getByRole("link", { name: "Compare all flavor panels" }),
     ).toHaveAttribute("href", "/product?flavor=mango#nutrition");
