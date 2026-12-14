@@ -63,6 +63,23 @@ describe("flavor catalog", () => {
     );
   });
 
+  it("gives every flavor a short customer-facing photo blurb", () => {
+    const processNotePhrases = [
+      "original documented lineup",
+      "rights-cleared",
+      "source disclosure",
+      "commercial product label",
+    ];
+
+    for (const flavor of flavors) {
+      expect(flavor.blurb.trim().length).toBeGreaterThan(40);
+      expect(flavor.blurb.toLowerCase()).toMatch(/cream-?less/);
+      for (const phrase of processNotePhrases) {
+        expect(flavor.blurb.toLowerCase()).not.toContain(phrase);
+      }
+    }
+  });
+
   it("prefers same-category flavors for related picks", () => {
     const related = getRelatedFlavors("mango", 3);
     expect(related.map((flavor) => flavor.slug)).toEqual([
