@@ -101,7 +101,44 @@ export function roundCarbOrProteinGrams(grams: number): number {
 }
 
 /**
- * %DV to nearest whole percent (21 CFR 101.9(c)(8)).
+ * Scale a per-100 g nutrient amount to a serving by weight.
+ * Example: 90 g serving → amount * 90 / 100.
+ */
+export function scalePer100gToServing(per100g: number, servingGrams: number): number {
+  return (per100g * servingGrams) / 100;
+}
+
+/**
+ * Vitamin D (mcg) — FDA guidance recommended increment: nearest 0.1 mcg
+ * (RDI 20 mcg; see FDA Q&A on quantitative vitamin/mineral amounts, Dec 2019).
+ */
+export function roundVitaminDMcg(mcg: number): number {
+  return Math.round(mcg * 10) / 10;
+}
+
+/**
+ * Calcium (mg) — FDA guidance recommended increment: nearest 10 mg (RDI 1,300 mg).
+ */
+export function roundCalciumMg(mg: number): number {
+  return Math.round(mg / 10) * 10;
+}
+
+/**
+ * Iron (mg) — FDA guidance recommended increment: nearest 0.1 mg (RDI 18 mg).
+ */
+export function roundIronMg(mg: number): number {
+  return Math.round(mg * 10) / 10;
+}
+
+/**
+ * Potassium (mg) — FDA guidance recommended increment: nearest 10 mg (RDI 4,700 mg).
+ */
+export function roundPotassiumMg(mg: number): number {
+  return Math.round(mg / 10) * 10;
+}
+
+/**
+ * %DV to nearest whole percent (21 CFR 101.9(c)(8) for general nutrients / calories context).
  * Returns null when amount is not a finite number (missing or pending).
  */
 export function percentDailyValue(
@@ -111,6 +148,23 @@ export function percentDailyValue(
   if (amount === null || amount === undefined || !Number.isFinite(amount)) return null;
   if (dailyValue <= 0) return null;
   return Math.round((amount / dailyValue) * 100);
+}
+
+/**
+ * %DV for vitamins and minerals per 21 CFR 101.9(c)(8)(iii):
+ * nearest 2% up to and including 10%, nearest 5% above 10% through 50%,
+ * nearest 10% above 50%.
+ */
+export function percentDailyValueVitaminsMinerals(
+  amount: number | null | undefined,
+  dailyValue: number,
+): number | null {
+  if (amount === null || amount === undefined || !Number.isFinite(amount)) return null;
+  if (dailyValue <= 0) return null;
+  const pct = (amount / dailyValue) * 100;
+  if (pct <= 10) return Math.round(pct / 2) * 2;
+  if (pct <= 50) return Math.round(pct / 5) * 5;
+  return Math.round(pct / 10) * 10;
 }
 
 export function formatPercentDv(dv: number | null): string | undefined {

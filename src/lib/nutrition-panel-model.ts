@@ -1,4 +1,5 @@
 import type { NutritionFacts } from "@/data/flavors";
+import { USDA_CALCULATED_NOTE } from "@/data/usda-nutrients";
 import {
   FDA_DAILY_VALUES_AGES_4_PLUS,
   FDA_DV_FOOTNOTE,
@@ -9,6 +10,7 @@ import {
   isPending,
   labAmountAsNumber,
   percentDailyValue,
+  percentDailyValueVitaminsMinerals,
   roundCalories,
   roundCarbOrProteinGrams,
   roundCholesterolMg,
@@ -35,6 +37,8 @@ export type MicronutrientRow = {
   label: string;
   amount: string;
   percentDv?: string;
+  /** Short provenance marker when the amount is USDA-calculated (not lab). */
+  note?: string;
 };
 
 export type NutritionPanelModel = {
@@ -182,58 +186,29 @@ export function buildNutritionPanelModel(n: NutritionFacts): NutritionPanelModel
     }),
   ];
 
+  function microRow(
+    label: string,
+    raw: LabAmount,
+    unit: string,
+    dailyValue: number,
+  ): MicronutrientRow {
+    if (isPending(raw)) {
+      return { label, amount: PENDING_VERIFICATION };
+    }
+    const numeric = labAmountAsNumber(raw);
+    return {
+      label,
+      amount: formatDeclaredAmount(raw, unit),
+      percentDv: formatPercentDv(percentDailyValueVitaminsMinerals(numeric, dailyValue)),
+      note: USDA_CALCULATED_NOTE,
+    };
+  }
+
   const micronutrients: MicronutrientRow[] = [
-    {
-      label: "Vitamin D",
-      amount: isPending(n.vitaminDMcg)
-        ? PENDING_VERIFICATION
-        : formatDeclaredAmount(n.vitaminDMcg, "mcg"),
-      percentDv: isPending(n.vitaminDMcg)
-        ? undefined
-        : formatPercentDv(
-            percentDailyValue(
-              labAmountAsNumber(n.vitaminDMcg),
-              FDA_DAILY_VALUES_AGES_4_PLUS.vitaminDMcg,
-            ),
-          ),
-    },
-    {
-      label: "Calcium",
-      amount: isPending(n.calciumMg)
-        ? PENDING_VERIFICATION
-        : formatDeclaredAmount(n.calciumMg, "mg"),
-      percentDv: isPending(n.calciumMg)
-        ? undefined
-        : formatPercentDv(
-            percentDailyValue(
-              labAmountAsNumber(n.calciumMg),
-              FDA_DAILY_VALUES_AGES_4_PLUS.calciumMg,
-            ),
-          ),
-    },
-    {
-      label: "Iron",
-      amount: isPending(n.ironMg) ? PENDING_VERIFICATION : formatDeclaredAmount(n.ironMg, "mg"),
-      percentDv: isPending(n.ironMg)
-        ? undefined
-        : formatPercentDv(
-            percentDailyValue(labAmountAsNumber(n.ironMg), FDA_DAILY_VALUES_AGES_4_PLUS.ironMg),
-          ),
-    },
-    {
-      label: "Potassium",
-      amount: isPending(n.potassiumMg)
-        ? PENDING_VERIFICATION
-        : formatDeclaredAmount(n.potassiumMg, "mg"),
-      percentDv: isPending(n.potassiumMg)
-        ? undefined
-        : formatPercentDv(
-            percentDailyValue(
-              labAmountAsNumber(n.potassiumMg),
-              FDA_DAILY_VALUES_AGES_4_PLUS.potassiumMg,
-            ),
-          ),
-    },
+    microRow("Vitamin D", n.vitaminDMcg, "mcg", FDA_DAILY_VALUES_AGES_4_PLUS.vitaminDMcg),
+    microRow("Calcium", n.calciumMg, "mg", FDA_DAILY_VALUES_AGES_4_PLUS.calciumMg),
+    microRow("Iron", n.ironMg, "mg", FDA_DAILY_VALUES_AGES_4_PLUS.ironMg),
+    microRow("Potassium", n.potassiumMg, "mg", FDA_DAILY_VALUES_AGES_4_PLUS.potassiumMg),
   ];
 
   const optionalVitamins: MicronutrientRow[] = [];

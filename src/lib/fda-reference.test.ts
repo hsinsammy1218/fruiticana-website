@@ -2,12 +2,19 @@ import { describe, expect, it } from "vitest";
 import {
   FDA_DAILY_VALUES_AGES_4_PLUS,
   percentDailyValue,
+  percentDailyValueVitaminsMinerals,
+  roundCalciumMg,
   roundCalories,
   roundFatGrams,
+  roundIronMg,
+  roundPotassiumMg,
   roundSodiumMg,
+  roundVitaminDMcg,
+  scalePer100gToServing,
 } from "@/lib/fda-reference";
 import { buildNutritionPanelModel } from "@/lib/nutrition-panel-model";
 import { getFlavor } from "@/data/flavors";
+import { USDA_CALCULATED_NOTE } from "@/data/usda-nutrients";
 
 describe("FDA_DAILY_VALUES_AGES_4_PLUS", () => {
   it("matches the December 2026 reference set", () => {
@@ -44,6 +51,21 @@ describe("rounding", () => {
     expect(roundFatGrams(0.4)).toBe(0);
     expect(roundFatGrams(1.2)).toBe(1);
   });
+
+  it("rounds micronutrients per FDA guidance increments", () => {
+    expect(roundVitaminDMcg(0)).toBe(0);
+    expect(roundVitaminDMcg(0.14)).toBe(0.1);
+    expect(roundCalciumMg(55.8)).toBe(60);
+    expect(roundCalciumMg(4.5)).toBe(0);
+    expect(roundIronMg(1.611)).toBe(1.6);
+    expect(roundIronMg(0.0486)).toBe(0);
+    expect(roundPotassiumMg(166.23)).toBe(170);
+  });
+
+  it("scales per-100 g values to a 90 g serving", () => {
+    expect(scalePer100gToServing(100, 90)).toBe(90);
+    expect(scalePer100gToServing(62, 90)).toBeCloseTo(55.8);
+  });
 });
 
 describe("percentDailyValue", () => {
@@ -65,13 +87,24 @@ describe("percentDailyValue", () => {
     expect(protein?.percentDv).toBeUndefined();
   });
 
-  it("marks added sugars and vitamin D as pending verification", () => {
+  it("marks added sugars as pending and shows USDA-calculated minerals", () => {
     const mango = getFlavor("mango");
     const model = buildNutritionPanelModel(mango!.nutrition);
     const added = model.rows.find((r) => r.label === "Includes Added Sugars");
     expect(added?.amount).toBe("pending verification");
+    // Foundation mango has no Vitamin D row → pending
     expect(model.micronutrients.find((m) => m.label === "Vitamin D")?.amount).toBe(
       "pending verification",
     );
+    const potassium = model.micronutrients.find((m) => m.label === "Potassium");
+    expect(potassium?.amount).toBe("150mg");
+    expect(potassium?.percentDv).toBe("4%");
+    expect(potassium?.note).toBe(USDA_CALCULATED_NOTE);
+  });
+
+  it("uses vitamin/mineral %DV increments", () => {
+    expect(percentDailyValueVitaminsMinerals(60, 1300)).toBe(4); // ~4.6% → nearest 2%
+    expect(percentDailyValueVitaminsMinerals(1.6, 18)).toBe(8); // ~8.9% → nearest 2%
+    expect(percentDailyValueVitaminsMinerals(670, 4700)).toBe(15); // ~14.3% → nearest 5%
   });
 });

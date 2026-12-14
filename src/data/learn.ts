@@ -279,7 +279,7 @@ export const labelTerms: LabelTerm[] = [
   {
     term: "Vitamins and minerals",
     meaning:
-      "Vitamin D, calcium, iron, and potassium are required on current FDA labels. Optional vitamins may appear when data exists. Values marked pending verification are not invented.",
+      "Vitamin D, calcium, iron, and potassium are required on current FDA labels. Optional vitamins may appear when data exists. On this site, those four nutrients are calculated from USDA FoodData Central raw-fruit values for a 90 g serving when the FDC entry reports them; Foundation entries that omit Vitamin D stay marked pending verification rather than inventing a zero. They are not lab-tested on the current formulation.",
   },
   {
     term: "Source and date",

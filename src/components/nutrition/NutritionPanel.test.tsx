@@ -42,6 +42,8 @@ describe("NutritionPanel", () => {
     expect(screen.getByText("Includes Added Sugars")).toBeInTheDocument();
     expect(screen.getByText("Vitamin D")).toBeInTheDocument();
     expect(screen.getByText("Potassium")).toBeInTheDocument();
+    expect(screen.getAllByText(/calculated from USDA data/i).length).toBeGreaterThan(0);
+    expect(screen.getByText("150mg")).toBeInTheDocument();
     expect(screen.getByText(/2,000 calories a day is used for general nutrition advice/i)).toBeInTheDocument();
     for (const label of metadataLabels) {
       expect(screen.queryByText(label)).not.toBeInTheDocument();
