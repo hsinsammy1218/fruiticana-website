@@ -42,13 +42,8 @@ function Row({
   );
 }
 
-function formatVerificationStatus(status: string): string {
-  return status.replace(/-/g, " ");
-}
-
 export function NutritionPanel({ flavor }: { flavor: Flavor }) {
   const model = buildNutritionPanelModel(flavor.nutrition);
-  const meta = model.metadata;
 
   return (
     <article
@@ -134,37 +129,6 @@ export function NutritionPanel({ flavor }: { flavor: Flavor }) {
           {model.footnote}
           {model.bananaCalorieNote ? ` ${model.bananaCalorieNote}` : ""}
         </p>
-
-        <dl className="mt-3 grid gap-1 border-t border-dashed border-line pt-2 text-[0.6875rem] text-muted sm:text-xs">
-          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-x-2">
-            <dt>Nutrient source</dt>
-            <dd className="text-ink">{meta.nutrientSource.replace(/-/g, " ")}</dd>
-          </div>
-          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-x-2">
-            <dt>Verification status</dt>
-            <dd className="text-ink">{formatVerificationStatus(meta.verificationStatus)}</dd>
-          </div>
-          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-x-2">
-            <dt>Laboratory analysis date</dt>
-            <dd className="text-ink">{meta.laboratoryAnalysisDate}</dd>
-          </div>
-          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-x-2">
-            <dt>Labeling standard</dt>
-            <dd className="text-ink">{meta.nutritionLabelingStandard}</dd>
-          </div>
-          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-x-2">
-            <dt>Calculation date</dt>
-            <dd className="text-ink">{meta.calculationDate}</dd>
-          </div>
-          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-x-2">
-            <dt>Formulation version</dt>
-            <dd className="text-ink">{meta.formulationVersion.replace(/-/g, " ")}</dd>
-          </div>
-          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-x-2">
-            <dt>Report number</dt>
-            <dd className="text-ink">{meta.reportNumber}</dd>
-          </div>
-        </dl>
       </div>
     </article>
   );

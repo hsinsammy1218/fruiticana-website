@@ -12,12 +12,15 @@ test.describe("nutrition", () => {
     ).toBeVisible();
     await expect(
       page.getByText(
-        /Presented using current FDA nutrition labeling standards\. Based on historical laboratory data/i,
+        "Presented using current FDA nutrition labeling standards. Based on historical laboratory data; current formulation verification is pending.",
       ).first(),
     ).toBeVisible();
     await expect(
       page.getByRole("heading", { name: /Nutrition Information — 2026 FDA Format/i }),
     ).toBeVisible();
+    await expect(page.getByText("Nutrient source", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("Report number", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("Verification status", { exact: true })).toHaveCount(0);
     await expect(
       page.getByRole("heading", { name: /historical serving information/i }),
     ).toBeVisible();
@@ -38,7 +41,9 @@ test.describe("nutrition", () => {
     await expect(
       page.getByRole("heading", { name: /what's actually in fruiticana/i }),
     ).toBeVisible();
-    await expect(page.getByText(/pending formulation verification/i).first()).toBeVisible();
+    await expect(
+      page.getByText(/formulation verification is pending/i).first(),
+    ).toBeVisible();
   });
 
   test("switching flavors updates the panel and shareable URL", async ({

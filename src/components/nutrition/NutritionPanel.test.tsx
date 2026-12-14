@@ -1,13 +1,28 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { cleanup } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 import { NutritionPanel } from "@/components/nutrition/NutritionPanel";
-import { getFlavor } from "@/data/flavors";
+import { flavors, getFlavor } from "@/data/flavors";
 import {
   NUTRITION_DISCLOSURE_2026,
   NUTRITION_HEADING_2026,
 } from "@/lib/nutrition-panel-model";
 
+const metadataLabels = [
+  "Nutrient source",
+  "Verification status",
+  "Laboratory analysis date",
+  "Labeling standard",
+  "Calculation date",
+  "Formulation version",
+  "Report number",
+] as const;
+
 describe("NutritionPanel", () => {
+  afterEach(() => {
+    cleanup();
+  });
+
   it("renders the 2026 FDA-format panel for a flavor", () => {
     const mango = getFlavor("mango");
     if (!mango) throw new Error("mango flavor missing");
@@ -28,9 +43,27 @@ describe("NutritionPanel", () => {
     expect(screen.getByText("Vitamin D")).toBeInTheDocument();
     expect(screen.getByText("Potassium")).toBeInTheDocument();
     expect(screen.getByText(/2,000 calories a day is used for general nutrition advice/i)).toBeInTheDocument();
-    expect(screen.getByText("Nutrient source")).toBeInTheDocument();
-    expect(screen.getByText("Report number")).toBeInTheDocument();
-    expect(screen.getByText("20080318F")).toBeInTheDocument();
+    for (const label of metadataLabels) {
+      expect(screen.queryByText(label)).not.toBeInTheDocument();
+    }
+    expect(screen.queryByText("20080318F")).not.toBeInTheDocument();
+  });
+
+  it("hides metadata rows on every flavor panel while keeping heading and disclosure", () => {
+    expect(flavors).toHaveLength(12);
+
+    for (const flavor of flavors) {
+      const { unmount } = render(<NutritionPanel flavor={flavor} />);
+
+      expect(screen.getByText(NUTRITION_HEADING_2026)).toBeInTheDocument();
+      expect(screen.getByText(NUTRITION_DISCLOSURE_2026)).toBeInTheDocument();
+      for (const label of metadataLabels) {
+        expect(screen.queryByText(label)).not.toBeInTheDocument();
+      }
+      expect(screen.queryByText(flavor.nutrition.metadata.reportNumber)).not.toBeInTheDocument();
+
+      unmount();
+    }
   });
 
   it("leaves Banana calories blank rather than guessing", () => {
