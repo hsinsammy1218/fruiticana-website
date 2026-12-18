@@ -107,17 +107,19 @@ export function NutritionPanel({ flavor }: { flavor: Flavor }) {
           ))}
         </div>
 
-        <div className="mt-3 space-y-1.5 border-t border-line pt-3 text-sm sm:text-[0.9375rem]">
-          {model.micronutrients.map((item) => (
-            <Row
-              key={item.label}
-              label={item.label}
-              amount={item.amount}
-              percentDv={item.percentDv}
-              note={item.note}
-            />
-          ))}
-        </div>
+        {model.micronutrients.length > 0 ? (
+          <div className="mt-3 space-y-1.5 border-t border-line pt-3 text-sm sm:text-[0.9375rem]">
+            {model.micronutrients.map((item) => (
+              <Row
+                key={item.label}
+                label={item.label}
+                amount={item.amount}
+                percentDv={item.percentDv}
+                note={item.note}
+              />
+            ))}
+          </div>
+        ) : null}
 
         {model.optionalVitamins.length > 0 ? (
           <div className="mt-2 space-y-1.5 border-t border-dashed border-line pt-2 text-sm text-muted">

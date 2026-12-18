@@ -1,4 +1,12 @@
 import { test, expect } from "@playwright/test";
+import { flavorSlugs } from "./helpers";
+
+const flavorsWithReportedVitaminD = new Set([
+  "raisin",
+  "lemonade",
+  "grapefruit",
+  "apple",
+]);
 
 test.describe("nutrition", () => {
   test("shows flavors, servings, and nutrition facts on product", async ({ page }) => {
@@ -66,6 +74,69 @@ test.describe("nutrition", () => {
     await expect(
       page.locator("#nutrition").getByText(/calculated from USDA data/i).first(),
     ).toBeVisible();
+    await expect(
+      page.locator("#nutrition article").getByText(/pending verification/i),
+    ).toHaveCount(0);
+    await expect(
+      page.locator("#nutrition article").getByText("Includes Added Sugars"),
+    ).toHaveCount(0);
+  });
+
+  test("hides pending-verification rows on every flavor panel and comparison view", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    for (const slug of flavorSlugs) {
+      await page.goto(`/flavors/${slug}`);
+      const panel = page.locator("article").filter({
+        hasText: "Nutrition Information — 2026 FDA Format",
+      });
+      await expect(panel.getByText("Nutrition Information — 2026 FDA Format")).toBeVisible();
+      await expect(
+        panel.getByText(
+          "Presented using current FDA nutrition labeling standards. Based on historical laboratory data; current formulation verification is pending.",
+        ),
+      ).toBeVisible();
+      await expect(panel.getByText(/pending verification/i)).toHaveCount(0);
+      await expect(panel.getByText("Includes Added Sugars")).toHaveCount(0);
+      await expect(panel.getByText(/optional nutrients/i)).toHaveCount(0);
+      await expect(panel.getByText("Vitamin A")).toHaveCount(0);
+      await expect(panel.getByText("Vitamin C")).toHaveCount(0);
+      await expect(panel.getByText("Calcium", { exact: true })).toBeVisible();
+      await expect(panel.getByText("Iron", { exact: true })).toBeVisible();
+      await expect(panel.getByText("Potassium", { exact: true })).toBeVisible();
+      await expect(panel.getByText("Total Sugars")).toBeVisible();
+      if (flavorsWithReportedVitaminD.has(slug)) {
+        await expect(panel.getByText("Vitamin D", { exact: true })).toBeVisible();
+        await expect(panel.getByText("0mcg", { exact: true })).toBeVisible();
+      } else {
+        await expect(panel.getByText("Vitamin D")).toHaveCount(0);
+      }
+
+      await page.goto(`/product?flavor=${slug}#nutrition`);
+      const comparison = page.locator("#nutrition article");
+      await expect(
+        comparison.getByText("Nutrition Information — 2026 FDA Format"),
+      ).toBeVisible();
+      await expect(
+        comparison.getByText(
+          "Presented using current FDA nutrition labeling standards. Based on historical laboratory data; current formulation verification is pending.",
+        ),
+      ).toBeVisible();
+      await expect(comparison.getByText(/pending verification/i)).toHaveCount(0);
+      await expect(comparison.getByText("Includes Added Sugars")).toHaveCount(0);
+      await expect(comparison.getByText(/optional nutrients/i)).toHaveCount(0);
+      await expect(comparison.getByText("Vitamin A")).toHaveCount(0);
+      await expect(comparison.getByText("Vitamin C")).toHaveCount(0);
+      await expect(comparison.getByText("Calcium", { exact: true })).toBeVisible();
+      await expect(comparison.getByText("Iron", { exact: true })).toBeVisible();
+      await expect(comparison.getByText("Potassium", { exact: true })).toBeVisible();
+      if (flavorsWithReportedVitaminD.has(slug)) {
+        await expect(comparison.getByText("Vitamin D", { exact: true })).toBeVisible();
+      } else {
+        await expect(comparison.getByText("Vitamin D")).toHaveCount(0);
+      }
+    }
   });
 
   test("preserves flavor deep links through the nutrition redirect", async ({

@@ -45,9 +45,11 @@ test.describe("flavors", () => {
     ).toBeVisible();
     await expect(page.getByText("Calories", { exact: true })).toBeVisible();
     await expect(page.getByText("Total Sugars")).toBeVisible();
-    await expect(page.getByText("Includes Added Sugars")).toBeVisible();
-    await expect(page.getByText("Vitamin D")).toBeVisible();
+    await expect(page.getByText("Includes Added Sugars")).toHaveCount(0);
+    await expect(page.getByText("Vitamin D")).toHaveCount(0);
     await expect(page.getByText("Potassium")).toBeVisible();
+    await expect(page.getByText(/pending verification/i)).toHaveCount(0);
+    await expect(page.getByText(/optional nutrients/i)).toHaveCount(0);
     await expect(
       page.getByText("Nutrition Information — 2026 FDA Format", { exact: true }),
     ).toBeVisible();
