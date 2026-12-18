@@ -39,8 +39,12 @@ describe("NutritionPanel", () => {
     expect(screen.getByText("150")).toBeInTheDocument();
     expect(screen.queryByText(/calories from fat/i)).not.toBeInTheDocument();
     expect(screen.getByText("Total Sugars")).toBeInTheDocument();
-    expect(screen.getByText("Includes Added Sugars")).toBeInTheDocument();
-    expect(screen.getByText("Vitamin D")).toBeInTheDocument();
+    expect(screen.queryByText("Includes Added Sugars")).not.toBeInTheDocument();
+    expect(screen.queryByText("Vitamin D")).not.toBeInTheDocument();
+    expect(screen.queryByText(/pending verification/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/optional nutrients/i)).not.toBeInTheDocument();
+    expect(screen.queryByText("Vitamin A")).not.toBeInTheDocument();
+    expect(screen.queryByText("Vitamin C")).not.toBeInTheDocument();
     expect(screen.getByText("Potassium")).toBeInTheDocument();
     expect(screen.getAllByText(/calculated from USDA data/i).length).toBeGreaterThan(0);
     expect(screen.getByText("150mg")).toBeInTheDocument();
@@ -63,6 +67,36 @@ describe("NutritionPanel", () => {
         expect(screen.queryByText(label)).not.toBeInTheDocument();
       }
       expect(screen.queryByText(flavor.nutrition.metadata.reportNumber)).not.toBeInTheDocument();
+
+      unmount();
+    }
+  });
+
+  it("hides pending-verification rows on every flavor panel without inventing values", () => {
+    const reportedVitaminD = new Set(["raisin", "lemonade", "grapefruit", "apple"]);
+
+    for (const flavor of flavors) {
+      const { unmount } = render(<NutritionPanel flavor={flavor} />);
+
+      expect(screen.getByText(NUTRITION_HEADING_2026)).toBeInTheDocument();
+      expect(screen.getByText(NUTRITION_DISCLOSURE_2026)).toBeInTheDocument();
+      expect(screen.queryByText(/pending verification/i)).not.toBeInTheDocument();
+      expect(screen.queryByText("Includes Added Sugars")).not.toBeInTheDocument();
+      expect(screen.queryByText(/optional nutrients/i)).not.toBeInTheDocument();
+      expect(screen.queryByText("Vitamin A")).not.toBeInTheDocument();
+      expect(screen.queryByText("Vitamin C")).not.toBeInTheDocument();
+      expect(screen.getByText("Total Sugars")).toBeInTheDocument();
+      expect(screen.getByText("Calcium")).toBeInTheDocument();
+      expect(screen.getByText("Iron")).toBeInTheDocument();
+      expect(screen.getByText("Potassium")).toBeInTheDocument();
+      expect(screen.getAllByText(/calculated from USDA data/i).length).toBeGreaterThan(0);
+
+      if (reportedVitaminD.has(flavor.slug)) {
+        expect(screen.getByText("Vitamin D")).toBeInTheDocument();
+        expect(screen.getByText("0mcg")).toBeInTheDocument();
+      } else {
+        expect(screen.queryByText("Vitamin D")).not.toBeInTheDocument();
+      }
 
       unmount();
     }

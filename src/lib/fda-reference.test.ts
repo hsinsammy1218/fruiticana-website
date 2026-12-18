@@ -87,19 +87,26 @@ describe("percentDailyValue", () => {
     expect(protein?.percentDv).toBeUndefined();
   });
 
-  it("marks added sugars as pending and shows USDA-calculated minerals", () => {
+  it("omits pending added sugars and unreported Vitamin D while keeping USDA minerals", () => {
     const mango = getFlavor("mango");
     const model = buildNutritionPanelModel(mango!.nutrition);
-    const added = model.rows.find((r) => r.label === "Includes Added Sugars");
-    expect(added?.amount).toBe("pending verification");
-    // Foundation mango has no Vitamin D row → pending
-    expect(model.micronutrients.find((m) => m.label === "Vitamin D")?.amount).toBe(
-      "pending verification",
-    );
+    expect(mango!.nutrition.addedSugarsG).toBe("pending verification");
+    expect(mango!.nutrition.vitaminDMcg).toBe("pending verification");
+    expect(mango!.nutrition.vitaminAMcg).toBe("pending verification");
+    expect(mango!.nutrition.vitaminCMg).toBe("pending verification");
+    expect(model.rows.find((r) => r.label === "Includes Added Sugars")).toBeUndefined();
+    expect(model.micronutrients.find((m) => m.label === "Vitamin D")).toBeUndefined();
+    expect(model.optionalVitamins).toEqual([]);
     const potassium = model.micronutrients.find((m) => m.label === "Potassium");
     expect(potassium?.amount).toBe("150mg");
     expect(potassium?.percentDv).toBe("4%");
     expect(potassium?.note).toBe(USDA_CALCULATED_NOTE);
+  });
+
+  it("keeps reported Vitamin D on flavors whose USDA source reports it", () => {
+    const raisin = getFlavor("raisin");
+    const model = buildNutritionPanelModel(raisin!.nutrition);
+    expect(model.micronutrients.find((m) => m.label === "Vitamin D")?.amount).toBe("0mcg");
   });
 
   it("uses vitamin/mineral %DV increments", () => {
