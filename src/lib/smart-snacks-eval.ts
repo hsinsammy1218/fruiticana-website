@@ -57,7 +57,10 @@ export function evaluateSmartSnacksForFlavor(flavor: Flavor): SmartSnacksFlavorE
           : calories <= SMART_SNACKS_MAX_CALORIES
             ? "pass"
             : "fail",
-      notes: "Banana calories illegible on source scan.",
+      notes:
+        flavor.slug === "banana"
+          ? "Banana calories calculated from USDA FoodData Central Energy (kcal) for the 90 g serving."
+          : "Historical 2008 lab value.",
     },
     {
       id: "sodium",

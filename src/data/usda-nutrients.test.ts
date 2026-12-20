@@ -1,10 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { flavorSlugs, getFlavor } from "@/data/flavors";
 import {
+  USDA_BANANA_ENERGY_KCAL_PER_100G,
+  USDA_BANANA_FDC_ID,
   USDA_FLAVOR_MINERALS,
+  servingCaloriesForBanana,
   servingMineralsForFlavor,
 } from "@/data/usda-nutrients";
-import { PENDING_VERIFICATION } from "@/lib/fda-reference";
+import {
+  PENDING_VERIFICATION,
+  roundCalories,
+  scalePer100gToServing,
+} from "@/lib/fda-reference";
 
 describe("USDA mineral nutrients", () => {
   it("covers every catalog flavor with an FDC citation", () => {
@@ -43,6 +50,15 @@ describe("USDA mineral nutrients", () => {
     expect(mango?.nutrition.calciumMg).toBe(10);
     expect(mango?.nutrition.ironMg).toBe(0);
     expect(mango?.nutrition.potassiumMg).toBe(150);
+  });
+
+  it("scales Banana Energy from FDC 1105314 to FDA-rounded 90 g calories", () => {
+    expect(USDA_BANANA_FDC_ID).toBe(1105314);
+    expect(USDA_FLAVOR_MINERALS.banana.foods[0]?.fdcId).toBe(USDA_BANANA_FDC_ID);
+    expect(USDA_BANANA_ENERGY_KCAL_PER_100G).toBe(97);
+    expect(scalePer100gToServing(USDA_BANANA_ENERGY_KCAL_PER_100G, 90)).toBe(87.3);
+    expect(roundCalories(87.3)).toBe(90);
+    expect(servingCaloriesForBanana()).toBe(90);
   });
 
   it("keeps formulation verification pending in metadata", () => {

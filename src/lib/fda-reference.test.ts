@@ -87,6 +87,18 @@ describe("percentDailyValue", () => {
     expect(protein?.percentDv).toBeUndefined();
   });
 
+  it("declares Banana calories from USDA Energy with the USDA provenance note", () => {
+    const banana = getFlavor("banana");
+    const model = buildNutritionPanelModel(banana!.nutrition);
+    expect(model.calories).toBe("90");
+    expect(model.caloriesNote).toBe(USDA_CALCULATED_NOTE);
+    expect(model.heading).toBe("Nutrition Information — 2026 FDA Format");
+    expect(model.disclosure).toBe(
+      "Presented using current FDA nutrition labeling standards. Based on historical laboratory data; current formulation verification is pending.",
+    );
+    expect(model.footnote).not.toMatch(/not legible/i);
+  });
+
   it("omits pending added sugars and unreported Vitamin D while keeping USDA minerals", () => {
     const mango = getFlavor("mango");
     const model = buildNutritionPanelModel(mango!.nutrition);

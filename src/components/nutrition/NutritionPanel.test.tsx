@@ -104,16 +104,27 @@ describe("NutritionPanel", () => {
     }
   });
 
-  it("leaves Banana calories blank rather than guessing", () => {
+  it("shows FDA-rounded Banana calories marked as calculated from USDA data", () => {
     const banana = getFlavor("banana");
     if (!banana) throw new Error("banana flavor missing");
 
     render(<NutritionPanel flavor={banana} />);
 
-    expect(screen.getByText("Calories")).toBeInTheDocument();
-    expect(screen.getByText("\u2014")).toBeInTheDocument();
     expect(
-      screen.getByText(/calorie value for this flavor was not legible/i),
+      screen.getByText((_, node) => node?.textContent === "Calories (calculated from USDA data)"),
     ).toBeInTheDocument();
+    expect(screen.getByText("90", { selector: "span.tabular-nums" })).toBeInTheDocument();
+    expect(screen.getAllByText(/calculated from USDA data/i).length).toBeGreaterThan(0);
+    expect(
+      screen.queryByText(/calorie value for this flavor was not legible/i),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText("\u2014")).not.toBeInTheDocument();
+    expect(screen.getByText(NUTRITION_HEADING_2026)).toBeInTheDocument();
+    expect(screen.getByText(NUTRITION_DISCLOSURE_2026)).toBeInTheDocument();
+    expect(screen.queryByText(/pending verification/i)).not.toBeInTheDocument();
+    expect(screen.getByText("Calcium")).toBeInTheDocument();
+    expect(screen.getByText("Iron")).toBeInTheDocument();
+    expect(screen.getByText("Potassium")).toBeInTheDocument();
+    expect(screen.queryByText("Vitamin D")).not.toBeInTheDocument();
   });
 });

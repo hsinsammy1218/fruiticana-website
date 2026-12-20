@@ -1,6 +1,7 @@
 import { PENDING_VERIFICATION, type LabAmount } from "@/lib/fda-reference";
 import {
   roundCalciumMg,
+  roundCalories,
   roundIronMg,
   roundPotassiumMg,
   roundVitaminDMcg,
@@ -21,6 +22,11 @@ import {
  * Owner confirmation: every flavor is only fruit (nothing added). Lemonade is
  * mapped to lemon fruit. No multi-fruit blends are specified in the lineup;
  * if a blend were unspecified, equal parts by weight would be assumed.
+ *
+ * Banana calories use Energy (kcal, nutrient 208) from the same Foundation
+ * entry already mapped for minerals. That kcal value was absent from the
+ * original mineral transcription; it was read from the public FDC Foundation
+ * CSV downloads named above (queried December 2026).
  */
 
 export const USDA_SERVING_GRAMS = 90;
@@ -262,3 +268,23 @@ export function servingMineralsForFlavor(slug: string): UsdaServingMinerals {
 }
 
 export const USDA_CALCULATED_NOTE = "calculated from USDA data" as const;
+
+/** Foundation banana entry already used for USDA mineral calculations. */
+export const USDA_BANANA_FDC_ID = 1105314;
+
+/**
+ * Energy (kcal) per 100 g for FDC ID 1105314, nutrient 208.
+ * Transcribed from USDA FoodData Central Foundation Foods CSV downloads
+ * FoodData_Central_foundation_food_csv_2024-10-31 and confirmed in
+ * FoodData_Central_foundation_food_csv_2025-12-18.
+ */
+export const USDA_BANANA_ENERGY_KCAL_PER_100G = 97.0;
+
+/** FDA-rounded Banana calories for the 90 g fruit serving. */
+export function servingCaloriesForBanana(): number {
+  const scaled = scalePer100gToServing(
+    USDA_BANANA_ENERGY_KCAL_PER_100G,
+    USDA_SERVING_GRAMS,
+  );
+  return roundCalories(scaled);
+}

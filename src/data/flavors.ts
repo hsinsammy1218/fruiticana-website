@@ -1,5 +1,9 @@
 import { PENDING_VERIFICATION, type NutritionLabelMetadata } from "@/lib/fda-reference";
-import { servingMineralsForFlavor } from "@/data/usda-nutrients";
+import {
+  servingCaloriesForBanana,
+  servingMineralsForFlavor,
+  USDA_CALCULATED_NOTE,
+} from "@/data/usda-nutrients";
 
 /**
  * Flavor catalog.
@@ -16,7 +20,9 @@ import { servingMineralsForFlavor } from "@/data/usda-nutrients";
  * Vitamin D, calcium, iron, and potassium quantitative amounts are calculated
  * from USDA FoodData Central raw-fruit values (see `usda-nutrients.ts`) for a
  * 90 g fruit serving — not from the 2008 lab report — and are marked as such
- * on the panel. Formulation verification remains pending.
+ * on the panel. Banana calories are calculated from Energy (kcal) on the same
+ * USDA banana entry used for those minerals, then FDA-rounded for the 90 g
+ * serving. Formulation verification remains pending.
  *
  * Images are high-quality fruit photography in WebP
  * (`/images/flavors/<slug>.webp`) representing each flavor.
@@ -54,6 +60,8 @@ export type NutritionFacts = {
   servingSize: string;
   servingGrams: number;
   calories: Amount;
+  /** Provenance marker when calories are USDA-calculated rather than lab-transcribed. */
+  caloriesNote?: string;
   totalFatG: number;
   saturatedFatG: number;
   transFatG: number;
@@ -254,8 +262,10 @@ const flavorCatalog: Omit<Flavor, "nutritionStatus">[] = [
     nutrition: {
       ...LAB,
       ...withUsdaMinerals("banana"),
-      // Calorie value is not legible in the source scan; left null rather than guessed.
-      calories: null,
+      // Historical scan calorie line was illegible; value is scaled from USDA
+      // FDC 1105314 Energy (kcal) for the 90 g serving and FDA-rounded.
+      calories: servingCaloriesForBanana(),
+      caloriesNote: USDA_CALCULATED_NOTE,
             totalFatG: 0,
             saturatedFatG: 0,
             transFatG: 0,

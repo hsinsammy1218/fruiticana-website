@@ -47,12 +47,13 @@ export type NutritionPanelModel = {
   servingSize: string;
   servingGrams: number;
   calories: string;
+  /** Short provenance marker when calories are USDA-calculated (not lab). */
+  caloriesNote?: string;
   rows: PanelRow[];
   micronutrients: MicronutrientRow[];
   optionalVitamins: MicronutrientRow[];
   footnote: string;
   metadata: NutritionLabelMetadata;
-  bananaCalorieNote?: string;
 };
 
 function formatRoundedNumber(value: number, unit: string): string {
@@ -241,14 +242,11 @@ export function buildNutritionPanelModel(n: NutritionFacts): NutritionPanelModel
     servingSize: n.servingSize,
     servingGrams: n.servingGrams,
     calories: caloriesDisplay,
+    caloriesNote: n.caloriesNote,
     rows,
     micronutrients,
     optionalVitamins,
     footnote: FDA_DV_FOOTNOTE,
     metadata: n.metadata,
-    bananaCalorieNote:
-      n.calories === null
-        ? "The calorie value for this flavor was not legible in the source document and is intentionally left blank."
-        : undefined,
   };
 }

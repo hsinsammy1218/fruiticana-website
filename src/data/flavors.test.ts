@@ -53,8 +53,11 @@ describe("flavor catalog", () => {
     expect(getFlavor("does-not-exist")).toBeUndefined();
   });
 
-  it("leaves Banana calories blank rather than guessing", () => {
-    expect(getFlavor("banana")?.nutrition.calories).toBeNull();
+  it("declares Banana calories from USDA Energy scaled to the 90 g serving", () => {
+    expect(getFlavor("banana")?.nutrition.calories).toBe(90);
+    expect(getFlavor("banana")?.nutrition.caloriesNote).toBe(
+      "calculated from USDA data",
+    );
   });
 
   it("labels every flavor’s nutrition as historical analysis", () => {
