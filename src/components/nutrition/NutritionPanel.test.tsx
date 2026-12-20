@@ -34,6 +34,8 @@ describe("NutritionPanel", () => {
     expect(screen.queryByText(/nutrition analysis/i)).not.toBeInTheDocument();
     expect(screen.getByText(NUTRITION_HEADING_2026)).toBeInTheDocument();
     expect(screen.getByText(NUTRITION_DISCLOSURE_2026)).toBeInTheDocument();
+    expect(screen.queryByText(/Needs current testing/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Confirm calories \(where missing\)/i)).not.toBeInTheDocument();
     expect(screen.getByText(/1\/2 cup \(4 oz\)/)).toBeInTheDocument();
     expect(screen.getByText("Calories")).toBeInTheDocument();
     expect(screen.getByText("150")).toBeInTheDocument();

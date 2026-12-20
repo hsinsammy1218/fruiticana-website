@@ -7,12 +7,10 @@ import { ProductFormatCard } from "@/components/ui/ProductFormatCard";
 import { CTASection } from "@/components/ui/CTASection";
 import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { HistoricalNotice } from "@/components/ui/HistoricalNotice";
 import { flavors, getFlavor } from "@/data/flavors";
 import { formats } from "@/data/formats";
 import { IngredientRecipe } from "@/components/nutrition/IngredientRecipe";
 import {
-  currentVerificationNotice,
   ingredientsSectionIntro,
   recipeIngredientsSource,
   wheatProteinFlag,
@@ -78,9 +76,6 @@ export default async function ProductPage({
           title="What's actually in Fruiticana?"
           description={ingredientsSectionIntro}
         />
-        <HistoricalNotice className="mt-8 max-w-3xl" label="2007 recipe / 2026 nutrition format">
-          {currentVerificationNotice}
-        </HistoricalNotice>
         <div className="mt-8">
           <IngredientRecipe />
         </div>
@@ -107,11 +102,8 @@ export default async function ProductPage({
           title="Nutrition Information — 2026 FDA Format"
           description="Select a flavor to view historical laboratory nutrient values presented with current FDA labeling conventions. Banana calories stay blank because the source scan was illegible. Added sugars remain pending verification. Vitamin D, calcium, iron, and potassium amounts are calculated from USDA FoodData Central fruit values where available — not lab-tested on the current formulation."
         />
-        <HistoricalNotice className="mt-8 max-w-3xl" label="Needs current testing">
-          {currentVerificationNotice}
-        </HistoricalNotice>
         <StatGrid
-          className="mt-10"
+          className="mt-8"
           items={glance}
           aria-label="Historical nutrition snapshot (2026 FDA %DV)"
         />
