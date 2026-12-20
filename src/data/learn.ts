@@ -290,7 +290,7 @@ export const labelTerms: LabelTerm[] = [
 
 export const labelLiteracyNotes = [
   "A Nutrition Facts panel is a primary source with a method and a date. Treat it like a lab report, not a slogan.",
-  "Banana's calorie line was illegible in the source document, so this site leaves it blank. That is scientific honesty: do not invent a number to make a chart look complete.",
+  "When a source value is missing, do not invent a number to make a chart look complete.",
   "Comparing two flavors is fair only when the serving size matches. These panels use a 1/2 cup (4 oz / 90 g) serving.",
   "Reading a label is not the same as judging a whole diet. One food is one data point.",
 ] as const;

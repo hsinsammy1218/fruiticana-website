@@ -45,7 +45,10 @@ test.describe("nutrition", () => {
     await expect(page.getByText(/historical laboratory serving \(4 oz\)/i)).toBeVisible();
     await expect(page.getByText("Calories per 4 oz")).toBeVisible();
     await expect(page.getByText("0g").first()).toBeVisible();
-    await expect(page.getByText("100–150").first()).toBeVisible();
+    await expect(page.getByText("90–150").first()).toBeVisible();
+    await expect(
+      page.getByText(/Banana calories stay blank because the source scan was illegible/i),
+    ).toHaveCount(0);
     await expect(
       page.locator("#ingredients li").filter({ hasText: "Wheat protein" }),
     ).toBeVisible();
@@ -148,6 +151,41 @@ test.describe("nutrition", () => {
         await expect(comparison.getByText("Vitamin D")).toHaveCount(0);
       }
     }
+  });
+
+  test("shows USDA-calculated Banana calories on the public panel", async ({
+    page,
+  }) => {
+    await page.goto("/flavors/banana");
+    const panel = page.locator("article").filter({
+      hasText: "Nutrition Information — 2026 FDA Format",
+    });
+    await expect(panel.getByText("Nutrition Information — 2026 FDA Format")).toBeVisible();
+    await expect(
+      panel.getByText(
+        "Presented using current FDA nutrition labeling standards. Based on historical laboratory data; current formulation verification is pending.",
+      ),
+    ).toBeVisible();
+    await expect(
+      panel.getByText("Calories (calculated from USDA data)"),
+    ).toBeVisible();
+    await expect(panel.getByText("90", { exact: true })).toBeVisible();
+    await expect(panel.getByText(/not legible/i)).toHaveCount(0);
+    await expect(panel.getByText(/pending verification/i)).toHaveCount(0);
+    await expect(panel.getByText("Calcium", { exact: true })).toBeVisible();
+    await expect(panel.getByText("Iron", { exact: true })).toBeVisible();
+    await expect(panel.getByText("Potassium", { exact: true })).toBeVisible();
+    await expect(panel.getByText("Vitamin D")).toHaveCount(0);
+
+    await page.goto("/product?flavor=banana#nutrition");
+    const comparison = page.locator("#nutrition article");
+    await expect(comparison.getByRole("heading", { name: "Banana" })).toBeVisible();
+    await expect(
+      comparison.getByText("Calories (calculated from USDA data)"),
+    ).toBeVisible();
+    await expect(comparison.getByText("90", { exact: true })).toBeVisible();
+    await expect(comparison.getByText(/not legible/i)).toHaveCount(0);
+    await expect(comparison.getByText(/pending verification/i)).toHaveCount(0);
   });
 
   test("preserves flavor deep links through the nutrition redirect", async ({

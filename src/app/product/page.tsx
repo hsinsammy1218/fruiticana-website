@@ -100,7 +100,7 @@ export default async function ProductPage({
       <Section id="nutrition" className="scroll-mt-24">
         <SectionHeading
           title="Nutrition Information — 2026 FDA Format"
-          description="Select a flavor to view historical laboratory nutrient values presented with current FDA labeling conventions. Banana calories stay blank because the source scan was illegible. Added sugars remain pending verification. Vitamin D, calcium, iron, and potassium amounts are calculated from USDA FoodData Central fruit values where available — not lab-tested on the current formulation."
+          description="Select a flavor to view historical laboratory nutrient values presented with current FDA labeling conventions. Added sugars remain pending verification. Vitamin D, calcium, iron, and potassium amounts are calculated from USDA FoodData Central fruit values where available — not lab-tested on the current formulation."
         />
         <StatGrid
           className="mt-8"

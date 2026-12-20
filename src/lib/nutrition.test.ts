@@ -30,12 +30,12 @@ describe("fmtDv", () => {
 });
 
 describe("getNutritionSnapshot", () => {
-  it("summarizes historical lab panels without guessing Banana calories", () => {
+  it("summarizes panels including USDA-calculated Banana calories", () => {
     const snapshot = getNutritionSnapshot();
     expect(snapshot.flavorCount).toBe(12);
-    expect(snapshot.calorieMin).toBe(100);
+    expect(snapshot.calorieMin).toBe(90);
     expect(snapshot.calorieMax).toBe(150);
-    expect(snapshot.flavorsMissingCalories).toEqual(["Banana"]);
+    expect(snapshot.flavorsMissingCalories).toEqual([]);
     expect(snapshot.allZeroFat).toBe(true);
     expect(snapshot.allZeroSaturatedFat).toBe(true);
     expect(snapshot.allZeroTransFat).toBe(true);
@@ -50,10 +50,10 @@ describe("getNutritionSnapshot", () => {
     expect(glance.map((stat) => stat.value)).toEqual([
       "0g",
       "0mg",
-      "100–150",
+      "90–150",
       "10–25mg",
     ]);
-    expect(glance[2]?.note).toMatch(/Banana/);
+    expect(glance[2]?.note).toBe("Historical lab range");
     expect(glance[3]?.note).toMatch(/% DV \(2026 FDA reference\)/);
   });
 });

@@ -110,9 +110,10 @@ as `?flavor=` is preserved). `/story` redirects to `/about`. Individual
 
 Nutrition Facts panels in `src/data/flavors.ts` are transcribed from an
 independent laboratory analysis in the business PDF (Northeast Laboratories,
-Inc., report #20080318F, dated 2008-03-18) and shown for school review. The
-**Banana** calorie value was illegible in the source scan and is intentionally
-left blank rather than guessed. Confirm values against the current formulation
+Inc., report #20080318F, dated 2008-03-18) and shown for school review.
+**Banana** calories are calculated from USDA FoodData Central Energy (kcal)
+for the same banana entry used for the USDA mineral rows, scaled to the 90 g
+serving and FDA-rounded. Confirm values against the current formulation
 before publishing them as a product label.
 
 ## Deployment (Vercel)

@@ -85,7 +85,17 @@ export function NutritionPanel({ flavor }: { flavor: Flavor }) {
 
         <div className="mt-2 border-b-4 border-green-deep pb-2">
           <div className="flex items-end justify-between gap-4">
-            <span className="text-base font-bold text-green-deep sm:text-lg">Calories</span>
+            <span className="text-base font-bold text-green-deep sm:text-lg">
+              Calories
+              {model.caloriesNote ? (
+                <>
+                  {" "}
+                  <span className="ml-1 text-[0.6875rem] font-normal italic text-muted sm:text-xs">
+                    ({model.caloriesNote})
+                  </span>
+                </>
+              ) : null}
+            </span>
             <span className="font-sans text-4xl font-extrabold tabular-nums text-green-deep sm:text-[2.75rem]">
               {model.calories}
             </span>
@@ -137,7 +147,6 @@ export function NutritionPanel({ flavor }: { flavor: Flavor }) {
 
         <p className="mt-3 text-[0.6875rem] leading-relaxed text-muted sm:text-xs">
           {model.footnote}
-          {model.bananaCalorieNote ? ` ${model.bananaCalorieNote}` : ""}
         </p>
       </div>
     </article>

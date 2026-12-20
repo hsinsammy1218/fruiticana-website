@@ -53,6 +53,7 @@ These values are **not** lab-tested on the current formulation and are **not** c
 - Serving assumed to be **90 g of the named fruit** (historical lab serving size), not a frozen-dessert RACC confirmation under 21 CFR 101.12.
 - Added sugars, Vitamin A, and Vitamin C rows are unchanged by this work.
 - Historical laboratory macros and the disclosure line are unchanged.
+- Banana calories were illegible on the 2008 scan. They are calculated from Energy (kcal, nutrient 208) on the same Foundation entry used for Banana minerals: FDC ID **1105314**, **97.0 kcal / 100 g**. Scale to 90 g is 87.3 kcal; FDA calorie rounding (`roundCalories`) declares **90**. The panel marks that amount **calculated from USDA data**. Energy was read from the public Foundation CSV downloads named above because the repo’s mineral transcription did not include kcal.
 
 ## Code
 
