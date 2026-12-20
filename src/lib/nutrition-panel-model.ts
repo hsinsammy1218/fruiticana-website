@@ -165,35 +165,39 @@ export function buildNutritionPanelModel(n: NutritionFacts): NutritionPanelModel
           : PENDING_VERIFICATION,
       indent: true,
     },
-    {
+  ];
+
+  // Omit the added-sugars row until a verified amount exists. Do not invent a value.
+  if (!isPending(n.addedSugarsG)) {
+    rows.push({
       label: "Includes Added Sugars",
-      amount: isPending(n.addedSugarsG)
-        ? PENDING_VERIFICATION
-        : formatDeclaredAmount(n.addedSugarsG, "g"),
-      percentDv: isPending(n.addedSugarsG)
-        ? undefined
-        : formatPercentDv(
-            percentDailyValue(
-              labAmountAsNumber(n.addedSugarsG),
-              FDA_DAILY_VALUES_AGES_4_PLUS.addedSugarsG,
-            ),
-          ),
+      amount: formatDeclaredAmount(n.addedSugarsG, "g"),
+      percentDv: formatPercentDv(
+        percentDailyValue(
+          labAmountAsNumber(n.addedSugarsG),
+          FDA_DAILY_VALUES_AGES_4_PLUS.addedSugarsG,
+        ),
+      ),
       indent: true,
-    },
+    });
+  }
+
+  rows.push(
     rowFromGrams("Protein", n.proteinG, proteinRounded, null, {
       strong: true,
       showDv: false,
     }),
-  ];
+  );
 
   function microRow(
     label: string,
     raw: LabAmount,
     unit: string,
     dailyValue: number,
-  ): MicronutrientRow {
+  ): MicronutrientRow | null {
+    // Keep unreported / unverified micronutrients in the data layer; hide the row.
     if (isPending(raw)) {
-      return { label, amount: PENDING_VERIFICATION };
+      return null;
     }
     const numeric = labAmountAsNumber(raw);
     return {
@@ -209,7 +213,7 @@ export function buildNutritionPanelModel(n: NutritionFacts): NutritionPanelModel
     microRow("Calcium", n.calciumMg, "mg", FDA_DAILY_VALUES_AGES_4_PLUS.calciumMg),
     microRow("Iron", n.ironMg, "mg", FDA_DAILY_VALUES_AGES_4_PLUS.ironMg),
     microRow("Potassium", n.potassiumMg, "mg", FDA_DAILY_VALUES_AGES_4_PLUS.potassiumMg),
-  ];
+  ].filter((row): row is MicronutrientRow => row !== null);
 
   const optionalVitamins: MicronutrientRow[] = [];
   if (!isPending(n.vitaminAMcg) && !isMissing(n.vitaminAMcg)) {
@@ -220,11 +224,6 @@ export function buildNutritionPanelModel(n: NutritionFacts): NutritionPanelModel
         percentDailyValue(labAmountAsNumber(n.vitaminAMcg), 900),
       ),
     });
-  } else if (isPending(n.vitaminAMcg)) {
-    optionalVitamins.push({
-      label: "Vitamin A",
-      amount: PENDING_VERIFICATION,
-    });
   }
   if (!isPending(n.vitaminCMg) && !isMissing(n.vitaminCMg)) {
     optionalVitamins.push({
@@ -233,11 +232,6 @@ export function buildNutritionPanelModel(n: NutritionFacts): NutritionPanelModel
       percentDv: formatPercentDv(
         percentDailyValue(labAmountAsNumber(n.vitaminCMg), 90),
       ),
-    });
-  } else if (isPending(n.vitaminCMg)) {
-    optionalVitamins.push({
-      label: "Vitamin C",
-      amount: PENDING_VERIFICATION,
     });
   }
 
