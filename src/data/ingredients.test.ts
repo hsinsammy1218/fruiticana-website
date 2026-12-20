@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  currentVerificationNotice,
   historicalIngredients,
   recipeIngredients,
   wheatProteinFlag,
@@ -27,5 +28,13 @@ describe("recipe ingredients", () => {
   it("flags wheat protein for school allergen review", () => {
     expect(wheatProteinFlag).toMatch(/wheat protein/i);
     expect(wheatProteinFlag).toMatch(/gluten/i);
+  });
+
+  it("keeps the verification notice in the data layer", () => {
+    expect(currentVerificationNotice).toMatch(
+      /current formulation verification is pending/i,
+    );
+    expect(currentVerificationNotice).toMatch(/Confirm calories/i);
+    expect(currentVerificationNotice).toMatch(/Wheat protein appears on the 2007 list/i);
   });
 });

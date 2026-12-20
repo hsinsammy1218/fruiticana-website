@@ -18,10 +18,20 @@ test.describe("nutrition", () => {
         name: /what is fruiticana/i,
       }),
     ).toBeVisible();
+    await expect(page.getByText("Needs current testing")).toHaveCount(0);
+    await expect(page.getByText("2007 recipe / 2026 nutrition format")).toHaveCount(0);
     await expect(
-      page.getByText(
-        "Presented using current FDA nutrition labeling standards. Based on historical laboratory data; current formulation verification is pending.",
-      ).first(),
+      page.getByText(/Confirm calories \(where missing\)/i),
+    ).toHaveCount(0);
+    await expect(
+      page.getByText(/Wheat protein appears on the 2007 list/i),
+    ).toHaveCount(0);
+    await expect(
+      page
+        .locator("#nutrition article")
+        .getByText(
+          "Presented using current FDA nutrition labeling standards. Based on historical laboratory data; current formulation verification is pending.",
+        ),
     ).toBeVisible();
     await expect(
       page.getByRole("heading", { name: /Nutrition Information — 2026 FDA Format/i }),
@@ -115,6 +125,7 @@ test.describe("nutrition", () => {
 
       await page.goto(`/product?flavor=${slug}#nutrition`);
       const comparison = page.locator("#nutrition article");
+      await expect(page.getByText("Needs current testing")).toHaveCount(0);
       await expect(
         comparison.getByText("Nutrition Information — 2026 FDA Format"),
       ).toBeVisible();
